@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CRANE Collect — live collectables drop</title>
+<meta name="description" content="A live collectables claw drop: serialized Series 1 figures, creator shoutouts, an AI coach and guest pulls. A demo of the CRANE consumer rig.">
+<meta name="theme-color" content="#0A0C0B">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230A0C0B'/%3E%3Cpath d='M8 8v10M24 8v10M8 10h16M16 10v10M12 20l-3 5M20 20l3 5' stroke='%23F0A03C' stroke-width='2' fill='none'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/collect.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-in">
+    <a class="brand" href="../" aria-label="CRANE home">
+      <svg width="22" height="22" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <path d="M7 6v11M25 6v11M5 8h22M16 8v11M12 19l-3 6M20 19l3 6" stroke="#F0A03C" stroke-width="2"/>
+        <circle cx="16" cy="5" r="2" fill="#E9E6DC"/>
+      </svg>
+      CRANE
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../">Overview</a>
+      <a href="../investor/">Investor room</a>
+      <a href="../docs/">Data room</a>
+      <a class="nav-cta" href="../#play">Play the rig</a>
+    </nav>
+  </div>
+</header>
+
+<main class="cl wrap">
+
+  <div class="cl-top">
+    <p class="cl-live"><i></i> Live · <b id="cl-viewers">1,184</b> watching</p>
+    <div class="cl-chips">
+      <span>Rig 0 · Youngstown Arcade</span>
+      <span>Series 1 · Neon Beasts</span>
+      <span>Demo credits</span>
+    </div>
+  </div>
+
+  <div class="cl-hero-copy">
+    <h1>A claw, a creator, and one capsule with <em>your name</em> on it.</h1>
+    <p class="lede">Live-selling drops meet the rig: a host runs the machine, you call the shot, and every capsule holds a serialized Neon Beast. Win and it ships with an optional Cameo-style shoutout from the host. The AI coach rings the best capsule, or a guest takes the controls and you watch.</p>
+  </div>
+
+  <div class="cl-grid">
+    <section class="cl-stage" aria-label="Live claw drop">
+      <div class="cl-stage-head">
+        <span class="mono">Rig 0 · live drop · hosted by Mika Vale</span>
+        <b><span id="cl-pulls">0</span> pulls</b>
+      </div>
+      <div class="cl-canvas">
+        <canvas id="claw" width="1000" height="640" aria-label="A claw machine full of capsules. Aim left or right, then drop the claw to grab one."></canvas>
+      </div>
+      <div class="cl-controls">
+        <button class="btn ghost" id="cl-left" type="button" aria-label="Aim left">← Aim</button>
+        <button class="btn" id="cl-drop" type="button">Drop the claw</button>
+        <button class="btn ghost" id="cl-right" type="button" aria-label="Aim right">Aim →</button>
+        <button class="btn ghost" id="cl-guest" type="button">Guest pull</button>
+      </div>
+      <p class="cl-status mono" id="cl-status">Ready · pick your capsule</p>
+      <p class="cl-note">Demo credits · no payment, no shipping · collectables are fictional · every pull still writes 3 episodes</p>
+    </section>
+
+    <aside class="cl-side">
+      <div class="cl-panel">
+        <div class="cl-panel-head">
+          <span class="mono">Drop feed</span>
+          <span class="cl-hype" aria-hidden="true"><i id="cl-hype"></i></span>
+          <span class="mono muted" id="cl-hype-pct">26%</span>
+        </div>
+        <div class="cl-chat" id="cl-chat" aria-live="polite" aria-label="Live drop feed"></div>
+      </div>
+
+      <div class="cl-panel">
+        <div class="cl-panel-head"><span class="mono">In the cabinet</span><span class="mono muted">live odds</span></div>
+        <div class="cl-odds" id="cl-odds"></div>
+      </div>
+
+      <div class="cl-panel">
+        <div class="cl-panel-head"><span class="mono">Your pull</span><span class="mono muted">AI + Cameo layer</span></div>
+        <label class="cl-field" for="cl-handle">Handle for the shoutout</label>
+        <input id="cl-handle" maxlength="18" placeholder="@yourname" autocomplete="off" spellcheck="false">
+        <label class="cl-check"><input type="checkbox" id="cl-shout-toggle"> Shoutout with a win</label>
+        <label class="cl-check"><input type="checkbox" id="cl-coach-toggle"> AI coach rings the best capsule</label>
+      </div>
+
+      <div class="cl-stats" id="cl-stats"></div>
+    </aside>
+  </div>
+
+  <section class="cl-vault-wrap" aria-label="Your vault">
+    <div class="cl-vault-head">
+      <div>
+        <h2>Your vault</h2>
+        <p class="mono muted" id="cl-set">0 of 8 in Series 1</p>
+        <div class="cl-setbar" aria-hidden="true"><i id="cl-set-bar"></i></div>
+      </div>
+      <div class="cl-vault-actions">
+        <span class="cl-shards-box"><b id="cl-shards">0</b> shards</span>
+        <button class="btn ghost" id="cl-grail-pull" type="button" disabled>Grail pull · need 12 shards</button>
+        <button class="cl-reset" id="cl-reset" type="button">Reset</button>
+      </div>
+    </div>
+    <div class="cl-vault" id="cl-vault"></div>
+  </section>
+
+  <section class="cl-why">
+    <div>
+      <h3>The shelf is the acquisition channel</h3>
+      <p>Collectables give a reason to pull twice. A serialized set, a grail at 1 of 50, and a vault that remembers what you own turn a one-minute demo into a habit.</p>
+    </div>
+    <div>
+      <h3>The creator is the storefront</h3>
+      <p>A host runs the drop, calls the shots and records the shoutout. The 15% share in the room's go-to-market section is paid on distribution, not on whether the claw held.</p>
+    </div>
+    <div>
+      <h3>AI is the floor manager</h3>
+      <p>The coach recommends a target; a guest policy can take the controls. Both are the same policy that will run a real rig — and every pull, win or slip, is still three labeled episodes.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <p class="muted" style="font-size:12px">© 2026 CRANE · Demo drop room · Youngstown, Ohio</p>
+    <div class="foot-links">
+      <a href="../">Overview</a>
+      <a href="../investor/">Investor room</a>
+      <a href="../docs/">Data room</a>
+      <a href="https://github.com/kylewhitevc/crane">GitHub</a>
+    </div>
+  </div>
+</footer>
+
+<div class="cl-reveal" id="cl-reveal" hidden>
+  <div class="cl-card" id="cl-card" role="dialog" aria-modal="true" aria-label="Your pull"></div>
+</div>
+<div class="cl-toast" id="cl-toast" role="status" aria-live="polite"></div>
+
+<script type="module" src="../assets/collect.js"></script>
+</body>
+</html>
