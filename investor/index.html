@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CRANE — Investor room</title>
+<meta name="description" content="CRANE investor room: remote claw rigs that fund contact-rich manipulation data. Model, market, risks and ask.">
+<meta name="theme-color" content="#0A0C0B">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230A0C0B'/%3E%3Cpath d='M8 8v10M24 8v10M8 10h16M16 10v10M12 20l-3 5M20 20l3 5' stroke='%23F0A03C' stroke-width='2' fill='none'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-in">
+    <a class="brand" href="../" aria-label="CRANE home">
+      <svg width="22" height="22" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <path d="M7 6v11M25 6v11M5 8h22M16 8v11M12 19l-3 6M20 19l3 6" stroke="#F0A03C" stroke-width="2"/>
+        <circle cx="16" cy="5" r="2" fill="#E9E6DC"/>
+      </svg>
+      CRANE
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../">Overview</a>
+      <a href="../#play">Demo</a>
+      <a href="../docs/">Data room</a>
+      <a class="nav-cta" href="mailto:kpwhite330@gmail.com?subject=CRANE%20—%20investor%20conversation">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" style="padding-top:clamp(40px,6vw,72px);padding-bottom:80px">
+
+  <div style="max-width:840px;margin-bottom:44px">
+    <p class="eyebrow mono"><span class="dot"></span> Confidential · Pre-seed · December 2026</p>
+    <h1 style="font-size:clamp(40px,5.6vw,72px);margin-bottom:18px">Investor room</h1>
+    <p class="lede" style="max-width:56ch">CRANE builds remote claw rigs whose players fund the collection of contact-rich manipulation data. This room is written to be checked, not admired. Where a number is an assumption, it says so.</p>
+    <div class="hero-actions">
+      <a class="btn" href="#ask">The ask</a>
+      <a class="btn ghost" href="../#play">Play the sim</a>
+      <a class="btn ghost" href="javascript:window.print()">Print this room</a>
+    </div>
+  </div>
+
+  <div class="banner">
+    <b>Status.</b> Zero rigs built, zero paid plays, zero revenue, zero signed data buyers. The working assets are a browser simulation, a rig-0 bill of materials, a unit-economics model and this document. If that is not the stage you fund, the room should say so on the first screen — it does.
+  </div>
+
+  <div class="irm">
+    <nav class="irm-nav" aria-label="Room sections">
+      <span class="mono">Room index</span>
+      <a href="#thesis">01 Thesis</a>
+      <a href="#problem">02 Problem</a>
+      <a href="#product">03 Product</a>
+      <a href="#data">04 Data</a>
+      <a href="#model">05 Unit economics</a>
+      <a href="#market">06 Market</a>
+      <a href="#competition">07 Competition</a>
+      <a href="#roadmap">08 Roadmap</a>
+      <a href="#team">09 Team</a>
+      <a href="#risks">10 Risks</a>
+      <a href="#ask">11 Ask</a>
+      <a href="#dataroom">12 Data room</a>
+    </nav>
+
+    <div class="irm-body">
+
+      <!-- 01 THESIS -->
+      <section id="thesis">
+        <p class="kicker mono">01 / Thesis</p>
+        <h2>The dataset is the business. The machine is how we get it.</h2>
+        <p>Every manipulation model is short of the same thing: contact. Not images, not text, not another simulated tabletop — grasps that either held or did not, on objects nobody modeled in advance. That data is expensive because it takes a gripper, an operator and a room.</p>
+        <p>A claw machine is the same task with a coin slot. It has a gripper, a pile of unknown objects, gravity, a mechanical success label, and a public that will pay to operate it. We instrument the rig, stream the play, and license the resulting episodes to the teams training manipulation policies.</p>
+        <div class="tiles">
+          <div class="tile"><b>3</b><span>episodes per play</span></div>
+          <div class="tile"><b>$0</b><span>sampling cost</span></div>
+          <div class="tile"><b>$1.60</b><span>coin-op GP / play</span></div>
+          <div class="tile"><b>0</b><span>rigs live today</span></div>
+        </div>
+        <div class="banner"><b>One line.</b> Paid entertainment producing outcome-labeled contact data at zero sampling cost, on hardware that pays for itself before the data is sold.</div>
+      </section>
+
+      <!-- 02 PROBLEM -->
+      <section id="problem">
+        <p class="kicker mono">02 / Problem</p>
+        <h2>Robot data is expensive in exactly the way claw machines are cheap.</h2>
+        <p>Teleoperation is the standard answer, and it is a good one for a factory cell. A trained operator, a rig and a lab produce high-fidelity episodes at tens to low hundreds of dollars per collection hour. That does not scale to a million grasps across a thousand object classes.</p>
+        <p>Public manipulation datasets are small and curated. Simulation is cheap but the contact model is precisely the part that is wrong, so policies trained on it fail on the first plush bear with a off-center center of mass. The gap is not a better model. It is more contact, in more places, on objects nobody chose.</p>
+        <table class="spec">
+          <tr><th>Source</th><th>Volume</th><th>Contact truth</th><th>Marginal cost</th></tr>
+          <tr><td>Teleop lab</td><td>Low, scheduled</td><td>High</td><td>Operator + rig + space</td></tr>
+          <tr><td>Public datasets</td><td>Fixed, curated</td><td>Medium</td><td>Zero after grant</td></tr>
+          <tr><td>Simulation</td><td>Unlimited</td><td>Assumed</td><td>Compute only</td></tr>
+          <tr><td><b>CRANE rig</b></td><td><b>120 plays/day/unit</b></td><td><b>Mechanical label</b></td><td><b>Negative — player pays</b></td></tr>
+        </table>
+      </section>
+
+      <!-- 03 PRODUCT -->
+      <section id="product">
+        <p class="kicker mono">03 / Product</p>
+        <h2>Three layers, one loop.</h2>
+
+        <h3>A. The rig</h3>
+        <p>A 1.2 × 0.9 m cabinet with a three-axis gantry and a two-finger gripper. A load cell in the jaws, an overhead camera and a wrist camera. Commodity steppers, belts and extrusion; no custom actuators, no bespoke arm. Target build cost $22,000 for rig 0, falling with a batch of ten.</p>
+
+        <h3>B. The game</h3>
+        <p>Browser control with a queue, a countdown and a real prize. The player moves the gantry and drops; the rig streams frames, state and force back. Glass-to-glass target is under 150 ms, which is the difference between a claw machine and a bad video call. Payment is per play; the prize ships or is collected at a partner venue.</p>
+
+        <h3>C. The policy</h3>
+        <p>Vision proposes a grasp point; a small policy sets approach, jaw width and grip force. The outcome from the chute labels the attempt. Assist tiers show a suggested target and a grip confidence, and the model improves with every restock. The model is not the moat; the labeled episodes and the installed distribution are.</p>
+
+        <table class="spec" style="margin-top:26px">
+          <tr><th>What the player gets</th><th>What CRANE gets</th></tr>
+          <tr><td>A real prize, a real machine, a drop they cannot walk up to</td><td>3 labeled episodes with frames, state, action and force</td></tr>
+          <tr><td>A game that gets easier as the assist improves</td><td>A curriculum: the prize mix is the distribution lever</td></tr>
+          <tr><td>No app, no headset, no account in the demo</td><td>Queue data, latency data, session data</td></tr>
+        </table>
+
+        <div class="banner"><b>Assist is capped by design.</b> The policy may raise completion, but it may not change the payout table. Prize mix and win rate set the house economics; the model sets retention. Conflating the two is how this becomes a gambling product with a data hobby.</div>
+      </section>
+
+      <!-- 04 DATA -->
+      <section id="data">
+        <p class="kicker mono">04 / Data</p>
+        <h2>Every pull is one labeled episode.</h2>
+        <p>Three segments per play: approach, grasp and lift. The label is mechanical — the prize fell into the chute, slipped, missed the jaws, or never made contact. No annotator touches it, so the marginal label cost is zero and the label cannot drift with an annotator's mood.</p>
+        <table class="spec">
+          <tr><th>Field</th><th>Contents</th><th>Why a buyer wants it</th></tr>
+          <tr><td>frames</td><td>Overhead + wrist RGB, 30 fps, aligned to action time</td><td>Two viewpoints of the same contact event</td></tr>
+          <tr><td>state</td><td>Gantry x/y/z, jaw opening, cable tension</td><td>Action is absolute, not inferred</td></tr>
+          <tr><td>force</td><td>Grip force trace from the jaw load cell</td><td>The part video datasets do not have</td></tr>
+          <tr><td>object</td><td>Prize class, mass band, approximate pose</td><td>Semi-structured object diversity</td></tr>
+          <tr><td>outcome</td><td>Delivered / slipped / missed / no contact</td><td>Hard success label, no human judgment</td></tr>
+          <tr><td>context</td><td>Pile density, restock batch, assist tier</td><td>Failure analysis and stratified sampling</td></tr>
+        </table>
+
+        <h3>Why the pile is the curriculum</h3>
+        <p>Restock is the only distribution lever we need. Harder piles, heavier prizes, off-center plush, nested rings — each shift creates the failure modes a policy is missing. The dataset improves without asking a lab to design a task.</p>
+
+        <h3>Rights and privacy</h3>
+        <ul>
+          <li>Cabinet cameras only. No player camera, no audio, no biometric processing, no account required in the demo.</li>
+          <li>Paid play requires a telemetry notice at the credit screen and a published retention window: raw frames 24 months, derived episodes indefinite, no resale of identifiable play footage.</li>
+          <li>Data licences are non-exclusive and per-episode. No model weights are sold or shipped; the buyer gets records and a datasheet.</li>
+          <li>Full schema and consent language: <a href="../docs/DATA.md">docs/DATA.md</a>.</li>
+        </ul>
+
+        <div class="banner"><b>Not signed.</b> No lab has bought an episode yet. The $0.35 per-episode price used in the model is an assumption to be tested with the first paid pilot, not a market quote.</div>
+      </section>
+
+      <!-- 05 MODEL -->
+      <section id="model">
+        <p class="kicker mono">05 / Unit economics</p>
+        <h2>Coin-op pays the bills. Data is the upside.</h2>
+        <p>Defaults below produce $1.60 of gross profit on a $2.00 play before data licensing, and $2.65 with the thesis switched on. Every input is editable; nothing here is an audited result. Change the win rate and watch the margin — this is a payout business before it is a data business.</p>
+
+        <div class="calc" id="calc">
+          <div class="calc-head">
+            <span class="mono">Rig model</span>
+            <span class="mono live" data-out="mode">COIN-OP ONLY</span>
+          </div>
+          <div class="calc-grid">
+            <div class="calc-inputs">
+              <div class="field">
+                <label for="price">Price per play <b data-out="price">$2.00</b></label>
+                <input type="range" id="price" min="1" max="5" step="0.25" value="2" aria-label="Price per play">
+              </div>
+              <div class="field">
+                <label for="win">Win rate <b data-out="win">9.0%</b></label>
+                <input type="range" id="win" min="2" max="30" step="0.5" value="9" aria-label="Win rate">
+              </div>
+              <div class="field">
+                <label for="prize">Average prize cost <b data-out="prize">$2.40</b></label>
+                <input type="range" id="prize" min="0.5" max="6" step="0.1" value="2.4" aria-label="Average prize cost">
+              </div>
+              <div class="field">
+                <label for="plays">Plays per rig day <b data-out="plays">120</b></label>
+                <input type="range" id="plays" min="20" max="300" step="10" value="120" aria-label="Plays per rig day">
+              </div>
+              <div class="field">
+                <label for="capex">Rig build cost <b data-out="capex">$22,000</b></label>
+                <input type="range" id="capex" min="8000" max="40000" step="1000" value="22000" aria-label="Rig build cost">
+              </div>
+              <div class="field">
+                <label for="ops">Ops per play <b data-out="ops">$0.12</b></label>
+                <input type="range" id="ops" min="0" max="1" step="0.01" value="0.12" aria-label="Operations cost per play">
+              </div>
+              <div class="field">
+                <label for="fee">Payment fee <b data-out="fee">3.2%</b></label>
+                <input type="range" id="fee" min="0" max="6" step="0.1" value="3.2" aria-label="Payment fee percentage">
+              </div>
+              <div class="field">
+                <label for="episodes">Episodes per play <b data-out="episodes">3</b></label>
+                <input type="range" id="episodes" min="0" max="8" step="1" value="3" aria-label="Episodes per play">
+              </div>
+              <div class="field">
+                <label for="data">Data price per episode <b data-out="data">$0.35</b></label>
+                <input type="range" id="data" min="0" max="2" step="0.05" value="0.35" aria-label="Data price per episode">
+              </div>
+              <label class="checkline"><input type="checkbox" id="include"> Include data licensing</label>
+            </div>
+            <div class="calc-out">
+              <div class="row"><span>Revenue per play</span><b data-out="revenue">$2.00</b></div>
+              <div class="row"><span>Data revenue per play</span><b data-out="data-rev">excluded</b></div>
+              <div class="row"><span>Prize cost per play</span><b data-out="prize-cost">$0.22</b></div>
+              <div class="row"><span>Payment fee</span><b data-out="fee-cost">$0.06</b></div>
+              <div class="row"><span>Ops per play</span><b data-out="ops-cost">$0.12</b></div>
+              <div class="row"><span>Gross profit per play</span><b data-out="gp">$1.60</b></div>
+              <div class="row"><span>Gross margin</span><b data-out="margin">80.0%</b></div>
+              <div class="row"><span>Gross profit per rig day</span><b data-out="gp-day">$192</b></div>
+              <div class="row"><span>Gross profit per rig month</span><b data-out="gp-month">$5,760</b></div>
+              <div class="row big"><span>Rig payback</span><b data-out="payback">115 days</b></div>
+            </div>
+          </div>
+          <p class="calc-note">Did not include rent, freight, labour, chargebacks, prize spoilage or a fixed card fee. Those belong in a full P&amp;L, not a per-play model. Payment fee is modelled as a percentage only, which understates card costs on small tickets.</p>
+        </div>
+
+        <h3>What a fleet does, coin-op only</h3>
+        <table class="spec fleet">
+          <tr><th>Rigs</th><th class="num">Annual gross profit</th><th class="num">Episodes / year</th><th>What it proves</th></tr>
+          <tr data-fleet="12"><td>12</td><td class="num" data-fleet-gp>$829k</td><td class="num" data-fleet-ep>1.6M</td><td>Payback at a small fleet</td></tr>
+          <tr data-fleet="100"><td>100</td><td class="num" data-fleet-gp>$6.9M</td><td class="num" data-fleet-ep>13.1M</td><td>A real dataset, one region</td></tr>
+          <tr data-fleet="500"><td>500</td><td class="num" data-fleet-gp>$34.6M</td><td class="num" data-fleet-ep>65.7M</td><td>Licensing becomes the point</td></tr>
+        </table>
+        <p class="mono muted" style="font-size:10px;margin-top:12px">Fleet rows recompute from the inputs above. Episodes assume every play captures three; failed plays are included because failures are the label.</p>
+
+        <div class="banner"><b>Model, not forecast.</b> The single assumption that decides this business is the per-episode data price. At $0.00 the rig is a good coin-op company. At $0.35 it is a data company with a free collection arm. The first paid pilot exists to find out which.</div>
+      </section>
+
+      <!-- 06 MARKET -->
+      <section id="market">
+        <p class="kicker mono">06 / Market</p>
+        <h2>A bottom-up number, not a TAM slide.</h2>
+        <p>No third-party market figure is quoted in this room. Sizing is derived from the unit: 120 plays a day at $2.00 is $87,600 of annual revenue per rig before data. That is the number a fleet is built from, and it is checkable against a real machine in month three.</p>
+        <table class="spec">
+          <tr><th>Scale</th><th class="num">Annual coin-op revenue</th><th class="num">Annual episodes</th></tr>
+          <tr><td>1 rig</td><td class="num">$87.6k</td><td class="num">131k</td></tr>
+          <tr><td>12 rigs</td><td class="num">$1.05M</td><td class="num">1.58M</td></tr>
+          <tr><td>100 rigs</td><td class="num">$8.76M</td><td class="num">13.1M</td></tr>
+          <tr><td>1,000 rigs</td><td class="num">$87.6M</td><td class="num">131M</td></tr>
+        </table>
+        <p style="color:var(--muted);font-size:14px">At 1,000 rigs and $0.35 an episode, licensing would be $46M a year on top of coin-op. That is arithmetic on assumptions, not a claim about demand. The wedge is that no incumbent owns both the entertainment distribution and the instrumented contact data.</p>
+      </section>
+
+      <!-- 07 COMPETITION -->
+      <section id="competition">
+        <p class="kicker mono">07 / Competition</p>
+        <h2>Everyone is solving one half.</h2>
+        <table class="risk">
+          <tr><th>Alternative</th><th>What it has</th><th>What it lacks</th></tr>
+          <tr><td>Online claw operators</td><td>Distribution, real prizes, proven willingness to pay</td><td>Instrumentation, force sensing, any data product</td></tr>
+          <tr><td>Teleop data vendors</td><td>High-fidelity episodes and lab customers</td><td>Cost per episode, consumer distribution, object chaos</td></tr>
+          <tr><td>Simulation / synthetic data</td><td>Scale and price</td><td>The contact truth that makes transfer work</td></tr>
+          <tr><td>Foundation-model labs in-house</td><td>Capital, talent, model ownership</td><td>Public play, thousands of unmodeled objects, negative CAC</td></tr>
+        </table>
+        <p style="margin-top:22px">CRANE's advantage is not a model architecture. It is the installed rig, the prize supply chain and the pile of outcomes that only exists because people paid to play. That is defensible in the same way a route is: it takes time and locations, not a paper.</p>
+      </section>
+
+      <!-- 08 ROADMAP -->
+      <section id="roadmap">
+        <p class="kicker mono">08 / Roadmap</p>
+        <h2>Three proof points, eighteen months.</h2>
+        <div class="timeline">
+          <div class="tl">
+            <b>Now · December 2026</b>
+            <h4>Simulation and rig design</h4>
+            <p>Working browser sim with grip and slip model, rig-0 BOM, episode schema and this model. Proof: the demo runs offline and the BOM is costed.</p>
+          </div>
+          <div class="tl">
+            <b>Month 3</b>
+            <h4>Rig 0 runs in Youngstown</h4>
+            <p>One machine, one room, one operator. Target 10,000 paid plays and 30,000 labeled episodes. Proof: uptime above 95% and a measured glass-to-glass latency under 150 ms.</p>
+          </div>
+          <div class="tl">
+            <b>Month 9</b>
+            <h4>First data licence</h4>
+            <p>100,000 cumulative paid plays and 300,000 episodes, with one lab LOI or paid pilot. Proof: an invoice for episodes, not a letter of interest.</p>
+          </div>
+          <div class="tl">
+            <b>Month 18</b>
+            <h4>Twelve rigs, one dataset</h4>
+            <p>12 rigs live, $1.05M annualized coin-op revenue, 1.58M episodes a year and a signed non-exclusive licence. Proof: audited revenue and a delivery datasheet.</p>
+          </div>
+        </div>
+        <div class="banner"><b>Kill criteria.</b> If rig 0 cannot hold 95% uptime, or the first paid pilot prices episodes below $0.10, the data thesis is dead and the company is a coin-op operator. The round is sized to find that out cheaply.</div>
+      </section>
+
+      <!-- 09 TEAM -->
+      <section id="team">
+        <p class="kicker mono">09 / Team</p>
+        <h2>One operator, two open seats.</h2>
+        <h3>Kyle White — founder</h3>
+        <p>Investor and operator in Youngstown. Pre-seed and seed in physical AI through Rustproof Ventures. Built CoinTelgraph's accelerator from cohort one to four: 60 investments, 70 VC partners, $125M in follow-on. Two exits, including founding and selling Interstellar Digital in 2023; $2B in acquisitions and $600M+ raised across portfolio companies. Lean Six Sigma Master Black Belt, which is the part that matters when the first problem is a gripper that jams on a Tuesday.</p>
+        <p>His edge is not robotics research. It is knowing what a plant manager, an arcade operator and a data buyer each need before they say yes, and having run the machine that gets them to yes.</p>
+        <h3>Open seats, funded by this round</h3>
+        <ul>
+          <li><b>Founding robotics / controls engineer.</b> Owns the rig: motion, gripper, load cell, latency, uptime. Hire #1.</li>
+          <li><b>ML engineer.</b> Owns the grasp policy, the assist tiers and the episode datasheet buyers receive.</li>
+          <li><b>Advisors to add:</b> a coin-op route operator, and regulatory counsel on skill-vs-chance in Ohio and two expansion states.</li>
+        </ul>
+        <div class="banner"><b>The honest gap.</b> There is no robotics engineer on the team today. A pre-seed cheque that does not fund that hire is a cheque for a demo.</div>
+      </section>
+
+      <!-- 10 RISKS -->
+      <section id="risks">
+        <p class="kicker mono">10 / Risks</p>
+        <h2>What would kill this.</h2>
+        <table class="risk">
+          <tr><th>Risk</th><th>Severity</th><th>Mitigation</th></tr>
+          <tr><td>Paid remote play is classified as gambling</td><td class="sev">High</td><td>Prize-value caps, skill-weighted design, written Ohio opinion before paid play, state-by-state launch list. Budgeted in the round.</td></tr>
+          <tr><td>No data buyer pays $0.35 an episode</td><td class="sev">High</td><td>Pilot priced before a fleet is built; kill criteria at month nine; coin-op stands alone if licensing fails.</td></tr>
+          <tr><td>Rig reliability below 95%</td><td class="sev mid">Med</td><td>Commodity parts, one design, a local maintenance bench, spares on shelf, uptime as the month-three gate.</td></tr>
+          <tr><td>Camera/telemetry privacy complaint</td><td class="sev mid">Med</td><td>Cabinet-only cameras, no player imagery, published retention, telemetry notice at the credit screen, no PII in episodes.</td></tr>
+          <tr><td>Winner's-curse payout: better AI raises prize cost</td><td class="sev mid">Med</td><td>Assist capped and payout table fixed by prize mix; win rate measured weekly; assist cannot alter claw strength or payout.</td></tr>
+          <tr><td>Single founder, hardware inexperience</td><td class="sev mid">Med</td><td>Robotics hire is the first use of funds; advisor bench; one rig before a fleet.</td></tr>
+          <tr><td>Capital intensity of a route</td><td class="sev mid">Med</td><td>Partner venues shift capex and footfall; each rig is unit-positive before it ships; no fleet until payback is measured.</td></tr>
+        </table>
+        <p style="color:var(--muted);font-size:13px;margin-top:16px">This is not legal advice. Skill-vs-chance rules, prize caps and sweepstakes law vary by state and are the first diligence item. <a href="../docs/RISK.md">Full risk memo</a>.</p>
+      </section>
+
+      <!-- 11 ASK -->
+      <section id="ask">
+        <p class="kicker mono">11 / Ask</p>
+        <h2>Raise $1.5M to build the machine and test the thesis.</h2>
+        <div class="ask">
+          <p class="mono" style="margin:0;color:var(--amber)">Pre-seed SAFE · 18 months · post-money cap to be discussed</p>
+          <b class="big">$1,500,000</b>
+          <p style="margin:0;max-width:56ch">Two pilot rigs and ten production units, one robotics hire, one ML hire, a Youngstown room, the regulatory opinion, and the first paid data pilot. The milestone that matters: rig 0 at 95% uptime and a priced episode.</p>
+          <div class="use">
+            <div><b>35%</b><span>Rigs &amp; hardware</span></div>
+            <div><b>40%</b><span>Engineering</span></div>
+            <div><b>12%</b><span>Ops &amp; inventory</span></div>
+            <div><b>6%</b><span>Legal &amp; payments</span></div>
+            <div><b>7%</b><span>Contingency</span></div>
+          </div>
+        </div>
+        <h3>What the money will not do</h3>
+        <ul>
+          <li>No 50-rig buildout before one rig has run for 30 days.</li>
+          <li>No data sale before the consent and retention framework is published.</li>
+          <li>No valuation theatre. The cap is a conversation, and the milestone is a machine.</li>
+        </ul>
+        <div class="hero-actions" style="margin-top:26px">
+          <a class="btn" href="mailto:kpwhite330@gmail.com?subject=CRANE%20—%20pre-seed">Request a call</a>
+          <a class="btn ghost" href="../docs/">Open the data room</a>
+        </div>
+      </section>
+
+      <!-- 12 DATA ROOM -->
+      <section id="dataroom">
+        <p class="kicker mono">12 / Data room</p>
+        <h2>Documents, and their status.</h2>
+        <div class="dataroom">
+          <div class="doc"><a href="../docs/MODEL.md">Unit economics model</a><span>Available</span></div>
+          <div class="doc"><a href="../docs/PILOT.md">Rig 0 build plan &amp; BOM</a><span>Available</span></div>
+          <div class="doc"><a href="../docs/DATA.md">Episode schema &amp; privacy</a><span>Available</span></div>
+          <div class="doc"><a href="../docs/RISK.md">Risk &amp; regulatory memo</a><span>Available</span></div>
+          <div class="doc"><a href="../docs/">Data room index</a><span>Available</span></div>
+          <div class="doc"><a href="../docs/MODEL.md#fleet">Fleet scenarios</a><span>Available</span></div>
+          <div class="doc"><a href="mailto:kpwhite330@gmail.com?subject=CRANE%20cap%20table">Cap table</a><span class="req">On request</span></div>
+          <div class="doc"><a href="mailto:kpwhite330@gmail.com?subject=CRANE%20LOIs">Pilot LOIs</a><span class="req">None signed</span></div>
+          <div class="doc"><a href="mailto:kpwhite330@gmail.com?subject=CRANE%20legal">Ohio legal opinion</a><span class="req">Not yet</span></div>
+          <div class="doc"><a href="mailto:kpwhite330@gmail.com?subject=CRANE%20financials">Financial statements</a><span class="req">None — no revenue</span></div>
+        </div>
+        <p style="color:var(--muted);font-size:14px;margin-top:22px">Documents marked "not yet" are exactly that. They will be added when they exist, not replaced with a placeholder deck.</p>
+        <div class="banner" style="margin-top:28px">
+          <b>Contact.</b> Kyle White · <a href="mailto:kpwhite330@gmail.com">kpwhite330@gmail.com</a> · Youngstown, Ohio. Source and revision history: <a href="https://github.com/kylewhitevc/crane">github.com/kylewhitevc/crane</a>.
+        </div>
+      </section>
+
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <div class="brand" style="margin-bottom:10px;font-size:15px">CRANE</div>
+      <p class="muted">Confidential investor material. Pre-seed, pre-revenue, pre-rig. Model inputs are assumptions, not measurements.</p>
+    </div>
+    <div class="foot-links">
+      <a href="../">Overview</a>
+      <a href="../docs/">Data room</a>
+      <a href="https://github.com/kylewhitevc/crane">GitHub</a>
+      <a href="mailto:kpwhite330@gmail.com">Email</a>
+    </div>
+  </div>
+  <div class="wrap muted" style="margin-top:30px;font-size:11px;font-family:var(--mono);letter-spacing:0.06em">
+    © 2026 CRANE · Built by Kyle White with Codebuff.
+  </div>
+</footer>
+
+<script src="../assets/investor.js"></script>
+</body>
+</html>
