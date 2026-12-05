@@ -93,6 +93,15 @@ does not exist. Those are named as limitations, not covered by a green check.
 Static site, published from the repository root with GitHub Pages
 (`main` / `/`, `.nojekyll` included). No build step, no server, no secrets.
 
+## Visibility
+
+This repository is public because GitHub Pages serves the site from it on the
+free plan. The investor room and data room carry `noindex` and `robots.txt`
+disallows crawling, but that is not access control: every document here is
+readable by anyone with the URL. Do not add personal data, a cap table, customer
+records or a legal opinion to this repository. When the room needs a real gate,
+move it to a host with authentication and keep this repo as the marketing site.
+
 ## Design and engineering rules inherited
 
 See `docs/PRIOR.md` for the specific practices taken from the other
