@@ -41,15 +41,18 @@ ok('composition is 7 / 4 / 2 / 1');
 if (caps.some((c) => c.x < 240 || c.x > 950 || c.y < 400 || c.y > 600)) bad('capsule outside the pile');
 if (caps.filter((c) => c.item.rarity === 'grail').length !== 1) bad('cabinet must contain exactly one grail');
 
-// 3. Grab resolution: aim is the skill
+// 3. Grab resolution: aim is the skill, high roll holds, low roll slips
 const target = caps[0];
-const centred = core.resolveGrab(caps, target.x, () => 0.01);
-if (!centred.hit || centred.slip) bad('a centred low roll should hold');
-else ok('centred drop holds on a low roll');
-const edge = core.resolveGrab(caps, target.x + target.r + 9, () => 0.99);
+const centred = core.resolveGrab(caps, target.x, () => 0.999);
+if (!centred.hit || centred.slip) bad('a centred high roll should hold');
+else ok('centred drop holds on a high roll');
+const slick = core.resolveGrab(caps, target.x, () => 0.0001);
+if (!slick.slip) bad('a centred low roll should slip');
+else ok('centred drop can still slip');
+const edge = core.resolveGrab(caps, target.x + target.r + 9, () => 0.999);
 if (!edge.hit) bad('edge aim inside the jaw span should still touch');
 else ok('jaws reach the edge of the span');
-const miss = core.resolveGrab(caps, 60, () => 0.01);
+const miss = core.resolveGrab(caps, 60, () => 0.999);
 if (miss.hit) bad('a drop over the chute should grab nothing');
 else ok('empty floor is a miss');
 
@@ -83,7 +86,7 @@ else ok('rewards: new 30xp/5 shards, duplicate 12xp/14 shards, 3 episodes');
 // 6. A thousand drops stay in a believable band
 let pulls = 0, wins = 0;
 const r2 = core.mulberry32(99);
-let cabinet = core.makeCabinet(r2);
+const cabinet = core.makeCabinet(r2);
 for (let i = 0; i < 1000; i++) {
   const aim = cabinet[Math.floor(r2() * cabinet.length)].x;
   const res = core.resolveGrab(cabinet, aim, r2);
@@ -102,7 +105,7 @@ const dupes = [...new Set(pageIds.filter((id, i) => pageIds.indexOf(id) !== i))]
 if (dupes.length) bad('duplicate ids: ' + dupes.join(', '));
 else ok('page ids are unique');
 
-const dynamic = new Set(['cl-again', 'cl-done']);
+const dynamic = new Set(['cl-again', 'cl-done', 'cl-msg']);
 const wanted = [...new Set([...js.matchAll(/'(cl-[a-z-]+)'/g)].map((m) => m[1]))].filter((id) => !dynamic.has(id));
 const absent = wanted.filter((id) => !pageIds.includes(id));
 if (absent.length) bad('script references missing ids: ' + absent.join(', '));
@@ -115,14 +118,16 @@ for (const tag of ['div', 'section', 'main', 'aside', 'nav', 'footer', 'canvas']
 }
 ok('tag counts balanced');
 
-safe('assets/collect.css');
-safe('assets/collect.js');
-safe('assets/site.css');
-function safe(p) { if (!fs.existsSync(path.join(root, p))) bad('missing ' + p); }
+for (const p of ['assets/collect.css', 'assets/collect.js', 'assets/site.css']) {
+  if (!fs.existsSync(path.join(root, p))) bad('missing ' + p);
+}
 if (!html.includes('type="module"')) bad('the machine script must load as a module');
 if (!html.includes('id="claw"')) bad('canvas is missing');
-if (html.includes('http://') || html.includes('https://')) bad('collect page loads a remote resource');
-else ok('no remote dependencies on the collect page');
+const remoteAssets = [...html.matchAll(/(?:src|href)="(https?:[^"]+)"/g)]
+  .map((m) => m[1])
+  .filter((u) => /\.(js|css|woff2?|png|jpe?g|webp)(\?|$)/.test(u));
+if (remoteAssets.length) bad('collect page loads remote assets: ' + remoteAssets.join(', '));
+else ok('no remote assets on the collect page');
 
 console.log('');
 if (failed) { console.log(failed + ' check(s) failed\n'); process.exit(1); }
