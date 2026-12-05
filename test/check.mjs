@@ -108,6 +108,17 @@ if (annualEpisodes !== 131400) bad(`annual episodes/rig drifted: ${annualEpisode
 if (!close(withData, 2.65)) bad(`data-enabled GP/play drifted: ${withData.toFixed(3)}`);
 ok(`model: $${gp.toFixed(2)}/play, $${gpDay.toFixed(0)}/day, ${payback}-day payback, $${annualRevenue}/yr`);
 
+// Creator channel arithmetic: 15% of gross profit, capped at 20%.
+const creatorShare = 0.15, creatorCap = 0.20, streamPlays = 240;
+const creatorCut = gp * creatorShare;
+const creatorPerEpisode = creatorCut / episodes;
+const streamNet = streamPlays * (gp - creatorCut);
+if (!close(creatorCut, 0.24)) bad(`creator share/play drifted: ${creatorCut.toFixed(3)}`);
+if (!close(creatorPerEpisode, 0.08)) bad(`creator cost/episode drifted: ${creatorPerEpisode.toFixed(3)}`);
+if (!close(streamNet, 326.4, 0.01)) bad(`net GP on a 240-play stream drifted: ${streamNet.toFixed(2)}`);
+if (creatorShare > creatorCap) bad('creator share exceeds the 20% payout ceiling');
+ok(`gtm: $${creatorCut.toFixed(2)}/play, $${creatorPerEpisode.toFixed(2)}/episode, $${streamNet.toFixed(2)} net on a 240-play stream`);
+
 const index = read('index.html');
 const room = read('investor/index.html');
 const model = read('docs/MODEL.md');
@@ -119,6 +130,10 @@ const copyChecks = [
   [room.includes('$829k'), 'investor room states $829k fleet profit'],
   [room.includes('115 days'), 'investor room states 115-day payback'],
   [room.includes('$1.50') || room.includes('$1,500,000'), 'investor room states the ask'],
+  [room.includes('15% of gross profit'), 'investor room states the creator share'],
+  [room.includes('20% of a rig'), 'investor room states the creator payout ceiling'],
+  [room.includes('$0.24'), 'investor room states creator cost per play'],
+  [room.includes('keep the item'), 'investor room states personal pulls keep the item'],
   [model.includes('$1.600'), 'model doc states $1.600'],
   [model.includes('$829k'), 'model doc states $829k'],
   [model.includes('115 days'), 'model doc states 115-day payback']
