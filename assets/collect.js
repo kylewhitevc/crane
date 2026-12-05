@@ -468,6 +468,8 @@ function boot() {
   function drop() {
     if (pulling) return;
     pulling = true;
+    S.pulls += 1;
+    S.serial += 1;
     phase = 'down';
     t0 = now();
     held = null;
@@ -476,6 +478,7 @@ function boot() {
     const near = nearest();
     targetY = near ? near.y + 2 : 556;
     status('Dropping on ' + (near ? near.item.name : 'empty floor'));
+    paint();
   }
 
   function resolve() {
@@ -496,8 +499,6 @@ function boot() {
   function finishPull(item, slot) {
     const isNew = !(S.vault[item.id] > 0);
     const reward = rewardFor(item, isNew, S.streak);
-    S.pulls += 1;
-    S.serial += 1;
     S.vault[item.id] = (S.vault[item.id] || 0) + 1;
     S.shards += reward.shards;
     S.xp += reward.xp;
@@ -577,6 +578,7 @@ function boot() {
         t0 = t;
         pulling = false;
         if (item) finishPull(item, slot);
+        else { S.streak = 0; paint(); }
       }
     } else if (phase === 'settle') {
       if (k(260) >= 1) {
