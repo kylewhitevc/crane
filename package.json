@@ -1,0 +1,17 @@
+{
+  "name": "crane",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Remote claw rigs for contact-rich manipulation data. Static site, playable simulation, investor room.",
+  "license": "SEE LICENSE IN LICENSE",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "serve": "node tools/serve.mjs",
+    "test": "node test/check.mjs && node test/sim-smoke.mjs",
+    "check": "node test/check.mjs",
+    "sim": "node test/sim-smoke.mjs"
+  }
+}
