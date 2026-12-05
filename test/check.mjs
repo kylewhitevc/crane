@@ -77,6 +77,15 @@ for (const file of ['assets/claw.js', 'assets/site.js', 'assets/investor.js']) {
   else ok(refs.size + ' element ids used by site.js exist');
 }
 
+// 4b. Duplicate ids: getElementById and label[for] resolve the first match,
+// so a repeated id silently binds a control to the wrong node.
+for (const page of pages) {
+  const all = [...read(page).matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]);
+  const dupes = [...new Set(all.filter((id, i) => all.indexOf(id) !== i))];
+  if (dupes.length) bad(`${page}: duplicate ids: ${dupes.join(', ')}`);
+}
+ok('element ids are unique per page');
+
 // 5. Tag balance
 for (const page of pages) {
   const html = read(page);
