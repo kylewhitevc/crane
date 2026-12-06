@@ -1,0 +1,33 @@
+name: import concept renders
+
+on:
+  push:
+    paths:
+      - '.github/workflows/assets.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download the four renders
+        run: |
+          set -euo pipefail
+          mkdir -p assets/img
+          curl -fsSL -o assets/img/rig.jpg "https://www.codebuff.com/api/v1/generate-image/07f32f2f-6d5c-44fd-8db4-a93df73870ac.jpg"
+          curl -fsSL -o assets/img/gripper.jpg "https://www.codebuff.com/api/v1/generate-image/868326b4-0fc1-4dde-940b-6fe200bd48b1.jpg"
+          curl -fsSL -o assets/img/venue.jpg "https://www.codebuff.com/api/v1/generate-image/f28c982a-d220-4022-a7e2-16f0e47a8164.jpg"
+          curl -fsSL -o assets/img/shelf.jpg "https://www.codebuff.com/api/v1/generate-image/b40e29ed-9767-4451-9b6c-af3c99600548.jpg"
+          ls -l assets/img
+      - name: Commit the renders and remove this workflow
+        run: |
+          set -euo pipefail
+          git config user.name "crane-assets"
+          git config user.email "actions@users.noreply.github.com"
+          git add assets/img
+          git rm .github/workflows/assets.yml
+          git commit -m "assets: add four concept renders"
+          git push
