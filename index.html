@@ -231,6 +231,7 @@
       <div class="body">
         <p>$2.00 per play, 120 plays a day, 9% win rate, $2.40 average prize cost, $0.12 ops per play, 3.2% payment fee. That is $192 of gross profit per rig-day and $5,760 a month before rent and labour. Data licensing is not in that number.</p>
         <p style="color:var(--muted);font-size:14px">These are model inputs chosen by the founder, not audited results. The interactive model in the <a href="investor/#model">investor room</a> shows coin-op alone and the licensing thesis separately, because they carry different risk. The full build economics are in <a href="docs/BUILD.md">docs/BUILD.md</a> and <a href="docs/PLAN.md">docs/PLAN.md</a>.</p>
+        <p style="margin-top:18px"><a class="btn ghost" href="model/">Read the gated business model</a></p>
       </div>
     </div>
   </div>
@@ -333,6 +334,10 @@
           <p>The design target is skill-weighted amusement, the same category as a claw machine. That classification varies by state, and it is the first legal question to settle before a paid play. The model budgets a written Ohio opinion, prize-value caps and a sweepstakes review. <a href="docs/RISK.md">Risk memo</a>.</p>
         </details>
         <details>
+          <summary>Does every pull win?</summary>
+          <p>No, and the arithmetic says so before the skill does. At $2.00 a play and a $2.40 prize, a player needs an 83.3% win rate to break even; the model runs at 9%. Skill moves the rate, not the table, and the assist model still misses 17% of aimed drops. A pull that loses is still a paid, labelled episode, which is why the real machine matters. <a href="model/">The gated business model</a>.</p>
+        </details>
+        <details>
           <summary>Does the AI play for the customer?</summary>
           <p>Assist tiers, not autopilot, on paid rigs. The policy suggests a target and a grip, and raises completion for new players. It is deliberately not allowed to change the payout table: the house economics are set by prize mix and win rate, not by how good the model gets.</p>
         </details>
@@ -407,6 +412,7 @@
     <div class="foot-links">
       <a href="#room">The room</a>
       <a href="partners/">Partners</a>
+      <a href="model/">Business model</a>
       <a href="collect/">Collect demo</a>
       <a href="investor/">Investor room</a>
       <a href="docs/">Data room</a>
