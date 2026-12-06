@@ -115,7 +115,7 @@ moves, both move, and `npm test` catches the copy that drifts.
 | Logic supply | 24 V, 10 A | Mean-well class, fused per rail |
 | Stepper drives | 24–48 V | One per axis, common enable line |
 | Gripper servo | 24 V | Separate fuse, current-limited |
-| Cameras |以上 5 V | USB hub, ferrite on each cable |
+| Cameras | 5 V, powered hub | Ferrite on each cable |
 | E-stop | Normally closed, dual channel | Cuts drive enable, not logic |
 | Door interlock | Normally closed | Cuts drive enable and lights a fault |
 | UPS | 300 VA | Parks the gantry on mains loss |
