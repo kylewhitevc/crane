@@ -1,0 +1,29 @@
+name: wire the investor room
+
+on:
+  push:
+    paths:
+      - '.github/workflows/wire-investor.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  wire:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Apply the wiring
+        run: node tools/wire-investor.mjs
+      - name: Commit and remove the wiring
+        run: |
+          set -euo pipefail
+          git config user.name "crane-wire"
+          git config user.email "actions@users.noreply.github.com"
+          git add investor/index.html
+          git rm tools/wire-investor.mjs .github/workflows/wire-investor.yml
+          git commit -m "feat: wire the new investor room sections"
+          git push
