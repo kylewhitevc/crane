@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CRANE — Partners: run a rig, host a drop</title>
+<meta name="description" content="Apply to the CRANE partner program: creator and affiliate codes, venue rigs, and brand drop rooms. 15% of gross profit on attributed plays, 20-30% of net coin-op for venues.">
+<meta name="theme-color" content="#0A0C0B">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230A0C0B'/%3E%3Cpath d='M8 8v10M24 8v10M8 10h16M16 10v10M12 20l-3 5M20 20l3 5' stroke='%23F0A03C' stroke-width='2' fill='none'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/site-extra.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-in">
+    <a class="brand" href="../" aria-label="CRANE home">
+      <svg width="22" height="22" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <path d="M7 6v11M25 6v11M5 8h22M16 8v11M12 19l-3 6M20 19l3 6" stroke="#F0A03C" stroke-width="2"/>
+        <circle cx="16" cy="5" r="2" fill="#E9E6DC"/>
+      </svg>
+      CRANE
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../">Overview</a>
+      <a href="../collect/">Collect demo</a>
+      <a href="../investor/">Investor room</a>
+      <a href="../docs/">Data room</a>
+      <a class="nav-cta" href="#apply">Apply</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="pa-hero" style="max-width:900px">
+    <p class="eyebrow mono"><span class="dot"></span> Partner program · pilots open · Youngstown, Ohio</p>
+    <h1>Run a rig. Host a drop. <em>Get your own.</em></h1>
+    <p class="lede">Two ways in: creators and affiliates who send players, and venues or brands that want a machine or a drop room of their own. Same fixed payout math for everyone. Nobody gets to set the odds.</p>
+    <div class="hero-actions">
+      <a class="btn" href="#apply">Start an application</a>
+      <a class="btn ghost" href="../docs/PARTNERS.md">Read the full terms</a>
+    </div>
+  </div>
+
+  <div class="tracks" style="margin-top:44px">
+    <div class="track">
+      <p class="mono amber" style="margin:0">Creator / affiliate</p>
+      <span class="big">15%</span>
+      <p class="mono muted" style="margin:0 0 12px;font-size:9px">of gross profit on plays you attribute</p>
+      <h3>Host the drop, keep the item</h3>
+      <ul>
+        <li>Code and queue link, 30-day attribution</li>
+        <li>15% of gross profit on every attributed play</li>
+        <li>Win on your own pull and keep the prize, or convert it to play credit</li>
+        <li>AI pulls count: the house policy can take the shots while you call them</li>
+        <li>$250 at 1,000 attributed plays, $1,000 at 10,000, from the launch budget</li>
+      </ul>
+    </div>
+    <div class="track">
+      <p class="mono amber" style="margin:0">Venue / brand</p>
+      <span class="big">20–30%</span>
+      <p class="mono muted" style="margin:0 0 12px;font-size:9px">of net coin-op to the room, no capex</p>
+      <h3>Put a machine on your floor</h3>
+      <ul>
+        <li>Revenue-share install: CRANE owns the rig, you own the foot traffic</li>
+        <li>Own a rig outright after the pilot, with a service contract</li>
+        <li>Brands: sponsor a pile or a drop room, with the payout menu fixed before play</li>
+        <li>Serialized collectables, creator nights, and a queue that shows up</li>
+        <li>No brand or venue sets win rate, claw strength or grip force</li>
+      </ul>
+    </div>
+  </div>
+
+  <section id="apply" style="border-top:1px solid var(--line);margin-top:44px">
+    <div class="pa-grid">
+
+      <div>
+        <p class="mono amber" style="margin:0 0 8px">Application</p>
+        <h2 style="font-size:clamp(26px,3vw,38px);letter-spacing:-0.03em;margin:0 0 10px">Two minutes, no fee.</h2>
+        <p style="color:var(--muted);font-size:14px;max-width:52ch;margin:0">Pick a track. This page is static: it builds the application and opens it in your email app, so nothing is sent until you press send. You get a provisional code immediately.</p>
+
+        <div class="tabs" role="tablist" aria-label="Application track">
+          <button class="tab" id="pa-tab-creator" role="tab" aria-selected="true" aria-controls="pa-panel" data-track="creator" type="button">Creator / affiliate</button>
+          <button class="tab" id="pa-tab-venue" role="tab" aria-selected="false" aria-controls="pa-panel" data-track="venue" type="button">Venue / brand</button>
+        </div>
+
+        <form id="pa-form" novalidate>
+          <div class="f-grid" id="pa-panel" role="tabpanel" aria-labelledby="pa-tab-creator">
+            <div class="f-field">
+              <label for="pa-name" id="pa-name-label">Your name</label>
+              <input id="pa-name" name="name" autocomplete="name" placeholder="Mika Vale" aria-describedby="pa-name-err">
+              <span class="err" id="pa-name-err"></span>
+            </div>
+            <div class="f-field">
+              <label for="pa-org" id="pa-org-label">Handle</label>
+              <input id="pa-org" name="org" autocomplete="organization" placeholder="@mika_vale" aria-describedby="pa-org-err">
+              <span class="err" id="pa-org-err"></span>
+            </div>
+            <div class="f-field">
+              <label for="pa-email">Email</label>
+              <input id="pa-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" aria-describedby="pa-email-err">
+              <span class="err" id="pa-email-err"></span>
+            </div>
+            <div class="f-field">
+              <label for="pa-city">City and state</label>
+              <input id="pa-city" name="city" autocomplete="address-level2" placeholder="Youngstown, OH" aria-describedby="pa-city-err">
+              <span class="err" id="pa-city-err"></span>
+            </div>
+            <div class="f-field">
+              <label for="pa-kind" id="pa-kind-label">Main platform</label>
+              <select id="pa-kind" name="kind" aria-describedby="pa-kind-err"></select>
+              <span class="err" id="pa-kind-err"></span>
+            </div>
+            <div class="f-field">
+              <label for="pa-size" id="pa-size-label">Audience size</label>
+              <select id="pa-size" name="size" aria-describedby="pa-size-err"></select>
+              <span class="err" id="pa-size-err"></span>
+            </div>
+            <div class="f-field f-full">
+              <label for="pa-want" id="pa-want-label">What you want</label>
+              <select id="pa-want" name="want"></select>
+            </div>
+            <div class="f-field f-full">
+              <label for="pa-link" id="pa-link-label">Channel link (optional)</label>
+              <input id="pa-link" name="link" placeholder="https://twitch.tv/yourname" inputmode="url">
+            </div>
+            <div class="f-field f-full">
+              <label for="pa-notes">Anything we should know (optional)</label>
+              <textarea id="pa-notes" name="notes" placeholder="Show format, audience, the room, the brand, dates you have in mind."></textarea>
+            </div>
+            <div class="f-full">
+              <label class="f-check"><input type="checkbox" id="pa-consent"> <span>I have read the <a href="../docs/PARTNERS.md">program terms</a> and understand that no creator or brand sets win rate, claw strength or payout, and that an application is not an approval.</span></label>
+              <span class="err" id="pa-consent-err"></span>
+            </div>
+          </div>
+
+          <div class="pa-submit">
+            <button class="btn" type="submit" id="pa-go">Build my application</button>
+          </div>
+          <p class="form-note" id="pa-note">No backend on this page. Your answers stay in this browser until your email app opens with them filled in.</p>
+        </form>
+
+        <div class="pa-success" id="pa-success" hidden>
+          <h3>Application built.</h3>
+          <p>Your provisional code is below. It is not active until the pilot is approved, and nothing has been sent yet.</p>
+          <span class="pa-code" id="pa-code">—</span>
+          <span class="mono muted" id="pa-code-kind">Provisional · inactive</span>
+          <div class="pa-ref" id="pa-ref">—</div>
+          <div class="pa-copy-row">
+            <a class="btn small" id="pa-mail" href="mailto:kpwhite330@gmail.com">Email the application</a>
+            <button class="btn ghost small" type="button" id="pa-copy-code">Copy code</button>
+            <button class="btn ghost small" type="button" id="pa-copy-ref">Copy queue link</button>
+            <button class="btn ghost small" type="button" id="pa-download">Download JSON</button>
+            <button class="btn ghost small" type="button" id="pa-edit">Edit answers</button>
+          </div>
+          <p class="form-note">If the email button does nothing, copy the code and send it to <a href="mailto:kpwhite330@gmail.com">kpwhite330@gmail.com</a> with the word CRANE in the subject.</p>
+        </div>
+      </div>
+
+      <aside class="pa-aside">
+        <h3>What happens next</h3>
+        <div class="pa-step"><b>01</b><span>You send the application. A human reads it, usually within two business days.</span></div>
+        <div class="pa-step"><b>02</b><span>A 20-minute call: the room, the audience, the dates, and the payout menu you would run.</span></div>
+        <div class="pa-step"><b>03</b><span>Pilot terms in writing. Creator codes go live with the first stream; venue installs are scheduled after a site survey.</span></div>
+        <div class="pa-step"><b>04</b><span>First 30 days are measured: attributed plays, repeat rate, uptime. The pilot continues if the numbers hold.</span></div>
+
+        <h3 style="margin-top:28px">Who this is not for</h3>
+        <ul>
+          <li>Anyone who wants to set the odds, the claw strength or the payout.</li>
+          <li>Anyone who wants cash for a personal win. It is the item or play credit.</li>
+          <li>Anyone who needs a guaranteed revenue number before a pilot.</li>
+          <li>Anyone who wants to run a machine without the telemetry notice.</li>
+        </ul>
+
+        <h3 style="margin-top:28px">What you need</h3>
+        <ul>
+          <li>Creators: a channel, a schedule, and a way to take a pull on camera.</li>
+          <li>Venues: 1.2 × 0.9 m of floor, one outlet, and a network drop.</li>
+          <li>Brands: a prize or a theme, and a date range.</li>
+        </ul>
+
+        <p class="mono muted" style="margin-top:24px;font-size:9px">Pilots only. No franchise is offered. No revenue is promised.</p>
+      </aside>
+
+    </div>
+  </section>
+
+  <section id="terms">
+    <div class="sec-head">
+      <div class="sec-num mono">Terms</div>
+      <div>
+        <h2 style="font-size:clamp(24px,2.8vw,34px)">The whole deal on one screen.</h2>
+        <p>Full terms, including the payout ceiling and the kill criteria, are in <a href="../docs/PARTNERS.md">docs/PARTNERS.md</a>.</p>
+      </div>
+    </div>
+    <table class="spec">
+      <tr><th>Term</th><th>Creator / affiliate</th><th>Venue / brand</th></tr>
+      <tr><td>Share</td><td>15% of gross profit on attributed plays</td><td>20–30% of net coin-op</td></tr>
+      <tr><td>Attribution</td><td>30 days from a code or queue link</td><td>Metered per machine, reported monthly</td></tr>
+      <tr><td>Ceiling</td><td>15% payout, capped at 20% of a rig's monthly gross profit</td><td>Share fixed in the install agreement</td></tr>
+      <tr><td>Personal win</td><td>Item or play credit, never cash</td><td>The prize is the prize</td></tr>
+      <tr><td>Odds control</td><td>None. Pile is picked from a fixed menu</td><td>None. Payout math is set before play</td></tr>
+      <tr><td>Cost to apply</td><td>$0</td><td>$0</td></tr>
+      <tr><td>Capex</td><td>$0</td><td>$0 on a revenue-share install</td></tr>
+      <tr><td>Data</td><td>Telemetry notice applies to every player</td><td>Same notice, posted at the machine</td></tr>
+    </table>
+  </section>
+
+  <section id="faq">
+    <div class="sec-head">
+      <div class="sec-num mono">Questions</div>
+      <div><h2 style="font-size:clamp(24px,2.8vw,34px)">The ones that decide it.</h2></div>
+    </div>
+    <div class="split">
+      <div class="mono muted">Short answers</div>
+      <div class="body faq">
+        <details open>
+          <summary>Is there a machine I can host today?</summary>
+          <p>No. Rig 0 is designed and costed, not built. Applications are for the first pilot cohort in Youngstown, and the drop room at <a href="../collect/">/collect/</a> is the demo you can try now. If you need a machine this month, this is the wrong year.</p>
+        </details>
+        <details>
+          <summary>How does a creator actually get paid?</summary>
+          <p>A code and a queue link. Plays that arrive through them are attributed for 30 days. You are paid 15% of the gross profit on those plays, monthly, with a statement that shows the plays and the math. The payout is capped at 20% of the rig's monthly gross profit.</p>
+        </details>
+        <details>
+          <summary>Why is a personal win paid in item, not cash?</summary>
+          <p>Because a prize leaving the cabinet is not money leaving the company. Paying cash for a grab moves the product toward a prize-for-payment structure, and the whole design depends on the outcome staying a mechanical label rather than a payout event.</p>
+        </details>
+        <details>
+          <summary>Can my brand choose the prize mix?</summary>
+          <p>You pick from a fixed menu where the payout math is already set, and you can theme the pile and the room. You cannot set win rate, claw strength or grip force. That line exists so a sponsorship cannot turn into an odds negotiation.</p>
+        </details>
+        <details>
+          <summary>What does a venue have to provide?</summary>
+          <p>Floor space, one outlet, a network drop and a room with traffic. CRANE provides the rig, the prizes, the software, maintenance and the payment rail. The venue share is 20–30% of net coin-op, fixed in writing before install.</p>
+        </details>
+        <details>
+          <summary>Is the code I get on this page real?</summary>
+          <p>No. It is generated in your browser so the application has an identifier. It is inactive until a pilot is approved and the terms are signed. Nothing on this page takes a payment or reserves a machine.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <div class="brand" style="margin-bottom:10px;font-size:15px">CRANE</div>
+      <p class="muted">Remote claw rigs for contact-rich manipulation data. Pre-seed, pre-revenue, pre-rig. Youngstown, Ohio.</p>
+    </div>
+    <div class="foot-links">
+      <a href="../">Overview</a>
+      <a href="../collect/">Collect demo</a>
+      <a href="../investor/">Investor room</a>
+      <a href="../docs/">Data room</a>
+      <a href="https://github.com/kylewhitevc/crane">GitHub</a>
+    </div>
+  </div>
+  <div class="wrap muted" style="margin-top:30px;font-size:11px;font-family:var(--mono);letter-spacing:0.06em">
+    © 2026 CRANE · No fee to apply · No revenue promised · Applications are reviewed by a person.
+  </div>
+</footer>
+
+<script src="../assets/partners.js"></script>
+</body>
+</html>
