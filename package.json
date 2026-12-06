@@ -10,9 +10,10 @@
   },
   "scripts": {
     "serve": "node tools/serve.mjs",
-    "test": "node test/check.mjs && node test/sim-smoke.mjs && node test/collect-smoke.mjs",
+    "test": "node test/check.mjs && node test/sim-smoke.mjs && node test/collect-smoke.mjs && node test/gate-smoke.mjs",
     "check": "node test/check.mjs",
     "sim": "node test/sim-smoke.mjs",
-    "collect": "node test/collect-smoke.mjs"
+    "collect": "node test/collect-smoke.mjs",
+    "gate": "node test/gate-smoke.mjs"
   }
 }
