@@ -43,12 +43,12 @@ if (caps.filter((c) => c.item.rarity === 'grail').length !== 1) bad('cabinet mus
 
 // 3. Grab resolution: aim is the skill, high roll holds, low roll slips
 const target = caps[0];
-const centred = core.resolveGrab(caps, target.x, () => 0.999);
-if (!centred.hit || centred.slip) bad('a centred high roll should hold');
-else ok('centred drop holds on a high roll');
+const centered = core.resolveGrab(caps, target.x, () => 0.999);
+if (!centered.hit || centered.slip) bad('a centered high roll should hold');
+else ok('centered drop holds on a high roll');
 const slick = core.resolveGrab(caps, target.x, () => 0.0001);
-if (!slick.slip) bad('a centred low roll should slip');
-else ok('centred drop can still slip');
+if (!slick.slip) bad('a centered low roll should slip');
+else ok('centered drop can still slip');
 const edge = core.resolveGrab(caps, target.x + target.r + 9, () => 0.999);
 if (!edge.hit) bad('edge aim inside the jaw span should still touch');
 else ok('jaws reach the edge of the span');

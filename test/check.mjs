@@ -262,7 +262,7 @@ for (const [pass, label] of honesty) pass ? ok(label) : bad(label);
     [!partners.includes('<form action='), 'partner form has no hidden POST endpoint'],
     [js.includes('mailto:'), 'partner script builds a mailto'],
     [js.includes("localStorage"), 'partner script keeps a local draft'],
-    [js.includes('provisional'), 'partner code is labelled provisional'],
+    [js.includes('provisional'), 'partner code is labeled provisional'],
     [partners.includes('docs/PARTNERS.md'), 'partner page links the terms']
   ];
   for (const [pass, label] of checks) pass ? ok(label) : bad(label);

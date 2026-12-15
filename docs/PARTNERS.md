@@ -102,7 +102,7 @@ midpoint share is $1,440 a month to the venue and $4,320 to CRANE.
 
 ### Term and exit
 
-- Pilot term: 90 days, cancellable by either side with 14 days' notice.
+- Pilot term: 90 days, cancelable by either side with 14 days' notice.
 - After the pilot: 12 months, renewed annually.
 - On exit, CRANE removes the rig within 14 days and pays the final statement
   within 30. Episodes already collected remain CRANE's, because they contain no
