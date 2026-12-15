@@ -49,7 +49,7 @@ the first diligence item, not a footnote.
 - Cabinet cameras only; no player imagery or audio.
 - Telemetry notice at the credit screen; retention published.
 - No PII in episode records; deletion by ticket id.
-- Buyer licences are non-exclusive and do not include raw footage of people.
+- Buyer licenses are non-exclusive and do not include raw footage of people.
 - A privacy complaint or a regulator letter pauses collection, not the site.
 
 ## 5. Commercial
@@ -60,7 +60,7 @@ the first diligence item, not a footnote.
   before a second rig is built.
 - **Incumbent response.** An online claw operator can instrument a rig faster
   than a data vendor can build distribution. Speed and location contracts are
-  the defence.
+  the defense.
 - **Data quality claim.** If episodes are not measurably better than teleop per
   dollar, the thesis fails. The datasheet and buyer audit exist to test that.
 

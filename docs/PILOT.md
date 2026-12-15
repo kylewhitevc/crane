@@ -81,4 +81,4 @@ $16,000–$18,000 per unit; that is a target, not a quote.
 - Overhead and wrist frames drift after a jam. What is the cheapest automatic
   recalibration that a non-engineer can run?
 - Is 150 ms achievable on a 5G failover link, or does the pilot need wired
-  fibre at the room?
+  fiber at the room?

@@ -82,7 +82,7 @@ this. A batch of ten is assumed to reduce the motion and structure lines.
 | Vision | Overhead camera, wrist camera, lenses, mounts, USB cabling, LED lighting | $990 |
 | Compute, network, power | Jetson-class controller, SSD, 5G router, UPS, 24 V supply, panel, breakers, E-stop | $2,330 |
 | Initial prize inventory | Roughly 180 units across four mass bands | $1,800 |
-| Assembly and finishing | Powder coat, machining, fasteners, labour at build | $3,600 |
+| Assembly and finishing | Powder coat, machining, fasteners, labor at build | $3,600 |
 | Software and calibration | Controller image, broker deploy, calibration fixtures, test time | $1,150 |
 | Permits and contingency | Electrical inspection, signage, 8% contingency | $2,000 |
 | **Total** | | **$22,000** |
@@ -92,8 +92,8 @@ moves, both move, and `npm test` catches the copy that drifts.
 
 ## 4. Mechanical
 
-- **Frame.** 40 × 40 mm aluminium extrusion, eight verticals, gusseted at the
-  corners. 180 kg assembled. Four levelling feet, two locking casters for service.
+- **Frame.** 40 × 40 mm aluminum extrusion, eight verticals, gusseted at the
+  corners. 180 kg assembled. Four leveling feet, two locking casters for service.
 - **Axes.** X and Y on belt drive at 400 mm/s; Z on a lead screw at 200 mm/s.
   Acceleration capped at 800 mm/s², which is what keeps cable sway manageable.
 - **Gripper.** Two parallel jaws, 0–110 mm opening, 40 N closing force, software
@@ -145,7 +145,7 @@ under 150 ms p95; the budget below sums to 138 ms and leaves 12 ms of headroom.
 | **Total** | **138 ms** | 12 ms under the gate |
 
 Every network leg is an assumption until a week of packet captures at the venue
-exists. If p95 network latency exceeds 80 ms, the room needs fibre before the
+exists. If p95 network latency exceeds 80 ms, the room needs fiber before the
 cabinet ships.
 
 ## 7. Software
@@ -205,13 +205,13 @@ At 3,600 plays a month and a 9% win rate, 324 prizes leave the cabinet a month.
 A 200-unit load lasts about 18.5 days, so restock is twice a month.
 
 - **Prize mix.** Four mass bands, $1.20 to $4.60 landed cost, weighted to $2.40
-  average. The mix is the curriculum: heavier and off-centre objects create the
+  average. The mix is the curriculum: heavier and off-center objects create the
   failure modes a policy is missing.
 - **Serialized collectables.** Capsules carry a serial and a rarity class. The
   class sets mass and surface, so a grail is physically harder to hold. The
   serial record is written at load time and matched to the dispensed prize.
 - **Spoilage and shipping.** 2% damage allowance, shipping in the prize cost,
-  fulfilment within two business days of a win.
+  fulfillment within two business days of a win.
 - **Restock discipline.** A new batch is a new distribution. The batch id is on
   every episode so a buyer can stratify or exclude it.
 
@@ -267,7 +267,7 @@ Revenue lives in `MODEL.md`; this is the cost side, one rig at 3,600 plays.
 | **Contribution** | **$3,948** | $7,200 less total cost |
 
 Payback on a $22,000 rig is 5.6 months at that contribution. At 30 plays a day it
-does not pay back inside three years. Utilisation, not margin, is the risk.
+does not pay back inside three years. Utilization, not margin, is the risk.
 
 Ten rigs: $220,000 capex, $72,000 monthly revenue, $28,800 variable, $3,720 rig
 fixed, $6,500 shared ops, **$32,980 contribution**, 6.7-month payback. At batch
@@ -311,7 +311,7 @@ quote.
 3. **Post-jam recalibration.** Time a non-engineer on a printed two-target
    routine. Over five minutes means the fixture is wrong.
 4. **Latency on 5G.** One week of packet captures at the venue. Over 80 ms p95 on
-   the network legs means fibre.
+   the network legs means fiber.
 5. **Ohio opinion scope.** Must cover remote operation, shipped prizes and a
    per-play fee. If it excludes shipped prizes, launch is local pickup only.
 

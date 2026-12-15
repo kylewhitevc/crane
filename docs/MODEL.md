@@ -41,7 +41,7 @@ payback_days = capex / gp_day
 episodes_yr  = plays_per_day × 365 × episodes
 ```
 
-No rent, freight, labour, spoilage, chargebacks, fixed card fees, refunds,
+No rent, freight, labor, spoilage, chargebacks, fixed card fees, refunds,
 taxes or financing costs. Those belong in a P&L, not a per-play model.
 
 ## Baseline, coin-op only

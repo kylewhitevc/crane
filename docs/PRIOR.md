@@ -30,7 +30,7 @@ Not read: the other private repositories listed on the account.
 **Not adopted**
 
 - Their MIT/CC BY split for an open dataset. CRANE's code is MIT; its investor
-  documents are confidential and its future data licences are commercial.
+  documents are confidential and its future data licenses are commercial.
 
 ## startup-index-models
 
@@ -49,14 +49,14 @@ Not read: the other private repositories listed on the account.
 - **The agent handoff file.** Context in five lines, non-negotiables, next unit,
   a report of cause / change / proof / risk / next. That is `AGENTS.md` here.
 - **Frontend-design anti-slop.** The house standard rejects the warm-cream
-  generated-page ground, the centred gradient hero and the card grid as default
+  generated-page ground, the centered gradient hero and the card grid as default
   taste. CRANE uses a graphite ground, one amber signal, hairlines and an
   asymmetric first screen.
 
 **Not adopted**
 
 - Their model-training pipeline. CRANE has no adapter to train yet, and a policy
-  trained on 200 demo plays would be theatre.
+  trained on 200 demo plays would be theater.
 
 ## startup-ecosystem
 

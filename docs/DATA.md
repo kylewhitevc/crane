@@ -86,7 +86,7 @@ Under-18 play follows venue policy and applicable law.
 | Payment records | Per processor and tax requirements |
 | Support tickets | 12 months |
 
-## Licence to a buyer
+## License to a buyer
 
 - Non-exclusive, per-episode or per-terabyte, no model weights.
 - Datasheet ships with every delivery: rig count, object classes, outcome mix,

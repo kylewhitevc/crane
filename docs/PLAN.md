@@ -20,7 +20,7 @@ replace. It is the arithmetic an investor should attack first.
 | Coin-op revenue | $259,200 | $2,592,000 | $7,344,000 |
 | Data price per episode | $0.00 | $0.15 | $0.25 |
 | Episodes | 388,800 | 3,888,000 | 11,016,000 |
-| Data licence revenue | $0 | $583,200 | $2,754,000 |
+| Data license revenue | $0 | $583,200 | $2,754,000 |
 | Total revenue | $259,200 | $3,175,200 | $10,098,000 |
 | Gross profit | $207,360 | $2,656,800 | $8,629,200 |
 | Operating cost | $900,000 | $2,400,000 | $4,800,000 |
@@ -63,7 +63,7 @@ diligence call would break.
 
 ## The four assumptions that matter
 
-1. **Utilisation.** 120 paid plays a day in a real room. Halve it and the payback
+1. **Utilization.** 120 paid plays a day in a real room. Halve it and the payback
    doubles before any data revenue exists.
 2. **Prize cost.** $2.40 average at a 9% win rate. Collectables can raise the
    ticket price and the prize cost together; the margin is what has to hold.

@@ -50,7 +50,7 @@ episodes. An illustrative 240-play stream is:
 
 The ceiling binds only above 4,800 attributed plays in a month on one rig, which
 is 4,800 × $1.60 = $7,680 of attributed gross profit and $1,152 of payout at the
-20% cap. That is 133% of the modelled capacity of a single machine, so the cap is
+20% cap. That is 133% of the modeled capacity of a single machine, so the cap is
 a guardrail rather than a live constraint at launch.
 
 ### AI pulls and personal pulls
@@ -78,7 +78,7 @@ a guardrail rather than a live constraint at launch.
 | Model | Venue pays | Venue gets | CRANE gets |
 | --- | --- | --- | --- |
 | Revenue share | $0 capex | 20–30% of net coin-op, fixed in the agreement | The rest of net coin-op and the episodes |
-| Venue-owned | The rig at cost | 100% of coin-op | A service contract and the episode licence |
+| Venue-owned | The rig at cost | 100% of coin-op | A service contract and the episode license |
 
 Net coin-op means revenue less prize cost, payment fees and the per-play ops
 allowance in `MODEL.md`. At the baseline, that is $5,760 a rig-month. A 25%

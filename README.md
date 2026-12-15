@@ -85,7 +85,7 @@ Open `/` for the rig and `/investor/` for the room.
   $1.60 gross profit per $2 play, $192 per rig-day, 115-day payback,
   $87,600 annual revenue per rig, $829k annual gross profit at 12 rigs.
 
-It does not test the physics feel, the investor's judgement, or a machine that
+It does not test the physics feel, the investor's judgment, or a machine that
 does not exist. Those are named as limitations, not covered by a green check.
 
 ## Deploy
@@ -116,7 +116,7 @@ cannot hold a GitHub account or accept a collaborator invitation; the agent that
 built this works through the owner's connected GitHub integration and is
 credited in that file rather than added as an account.
 
-## Licence
+## License
 
 Code (`assets/`, `test/`, `tools/`) is MIT. Documents and copy (`docs/`,
 `index.html`, `investor/`) are confidential investor material and are not for
