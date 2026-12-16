@@ -7,7 +7,7 @@ Companions: `PILOT.md` (schedule), `MODEL.md` (unit economics), `DATA.md`
 
 This is the document a contract integrator, a machinist or a hired controls
 engineer would build from. It is not a quote and it is not a drawing set. Where a
-number is an assumption it says so; where a number is a target it says that too.
+number is an assumption it says so; where it is a target it says that too.
 
 ## 1. What rig 0 is
 
@@ -19,7 +19,7 @@ mechanically labeled grasp.
 
 **What it is**
 
-- A commodity-parts cabinet, 1.2 × 0.9 × 2.0 m, with a 0.9 × 0.7 m prize field.
+- A commodity-parts cabinet, 48 × 36 × 78 in, with a 36 × 28 in prize field.
 - A teleop machine with a safety layer that does not depend on the web app.
 - A sensor package: overhead RGB, wrist RGB, jaw load cell, chute photoelectric
   pair, gantry encoders.
@@ -30,7 +30,7 @@ mechanically labeled grasp.
 
 - A trained grasp foundation model. Assist comes after 10,000 episodes.
 - A shippable product. No UL listing, no payment certification, no venue deal.
-- A custom gripper. Commodity parallel jaw first; a custom jaw is an optimisation.
+- A custom gripper. Commodity parallel jaw first; a custom jaw is an optimization.
 - A fleet. One machine, one room, 30 days of uptime before a second unit.
 
 **Definition of done:** all twelve acceptance tests in section 11 pass on one
@@ -77,11 +77,11 @@ this. A batch of ten is assumed to reduce the motion and structure lines.
 | Group | Contents | Cost |
 | --- | --- | ---: |
 | Motion | 3 stepper motors, drivers, belts, pulleys, linear rail, drag chain, homing switches | $3,400 |
-| Gripper and force | Parallel jaw, servo, jaw plates, 100 kg load cell, HX711 amplifier, wiring | $1,830 |
+| Gripper and force | Parallel jaw, servo, jaw plates, 220 lb load cell, HX711 amplifier, wiring | $1,830 |
 | Structure and cabinet | Extrusion frame, sheet panels, tempered glass, door, hinges, lock, chute, prize bay | $4,900 |
 | Vision | Overhead camera, wrist camera, lenses, mounts, USB cabling, LED lighting | $990 |
 | Compute, network, power | Jetson-class controller, SSD, 5G router, UPS, 24 V supply, panel, breakers, E-stop | $2,330 |
-| Initial prize inventory | Roughly 180 units across four mass bands | $1,800 |
+| Initial prize inventory | Roughly 180 novelty units across four mass bands (house fill) | $1,800 |
 | Assembly and finishing | Powder coat, machining, fasteners, labor at build | $3,600 |
 | Software and calibration | Controller image, broker deploy, calibration fixtures, test time | $1,150 |
 | Permits and contingency | Electrical inspection, signage, 8% contingency | $2,000 |
@@ -92,20 +92,20 @@ moves, both move, and `npm test` catches the copy that drifts.
 
 ## 4. Mechanical
 
-- **Frame.** 40 × 40 mm aluminum extrusion, eight verticals, gusseted at the
-  corners. 180 kg assembled. Four leveling feet, two locking casters for service.
-- **Axes.** X and Y on belt drive at 400 mm/s; Z on a lead screw at 200 mm/s.
-  Acceleration capped at 800 mm/s², which is what keeps cable sway manageable.
-- **Gripper.** Two parallel jaws, 0–110 mm opening, 40 N closing force, software
-  ceiling at 30 N. Serrated pads first; smooth pads are a restock option for
-  plush.
-- **Prize field.** 0.9 × 0.7 m, 0.35 m deep pile, with a 12° slope toward the
+- **Frame.** 1.5 × 1.5 in aluminum extrusion, eight verticals, gusseted at the
+  corners. 400 lb assembled. Four leveling feet, two locking casters for service.
+- **Axes.** X and Y on belt drive at 16 in/s; Z on a lead screw at 8 in/s.
+  Acceleration capped at 32 in/s², which is what keeps cable sway manageable.
+- **Gripper.** Two parallel jaws, 0–4.5 in opening, 9 lbf closing force, software
+  ceiling at 7 lbf. Serrated pads first; smooth pads are a restock option for
+  soft goods on the house fill.
+- **Prize field.** 36 × 28 in, 14 in deep pile, with a 12° slope toward the
   chute so a released prize has one direction to travel.
-- **Chute.** 180 mm opening with a flexible flap that stops a prize bouncing back
-  into the field. Anti-bridging bar 90 mm above the floor.
+- **Chute.** 6 in opening with a flexible flap that stops a prize bouncing back
+  into the field. Anti-bridging bar 3.5 in above the floor.
 - **Service access.** Rear door with a keyed latch and an interlock that cuts
   motion. The prize bay pulls out on a drawer slide for restock.
-- **Footprint.** 1.2 × 0.9 m, 0.6 m rear clearance, 2.0 m height.
+- **Footprint.** 48 × 36 in, 24 in rear clearance, 78 in height.
 
 ## 5. Electrical
 
@@ -175,15 +175,19 @@ broker. `ABORTED` refunds the play and never writes a success label. The chute
 sensor and the operator log are compared at end of shift; a disagreement
 quarantines the episode instead of training on it.
 
+The browser rig model in `assets/claw.js` runs this same state machine and
+writes the same record shape (`rig.id = sim01`), so the episode writer and its
+validator can be tested before the cabinet exists.
+
 ## 8. Calibration and commissioning
 
 | Step | Method | Pass condition |
 | --- | --- | --- |
-| Homing | Slow seek to each limit, store zero | Repeatable within 0.2 mm |
-| Steps/mm | 500 mm commanded move, dial indicator | Within 0.1% on X and Y |
-| Jaw force | Load cell against a certified scale at 3 points | Within 5% at 10, 20, 30 N |
+| Homing | Slow seek to each limit, store zero | Repeatable within 0.01 in |
+| Steps/in | 20 in commanded move, dial indicator | Within 0.1% on X and Y |
+| Jaw force | Load cell against a certified scale at 3 points | Within 5% at 2, 5, 7 lbf |
 | Camera intrinsics | Printed checkerboard, 20 frames | Reprojection error under 0.5 px |
-| Extrinsics | Overhead-to-wrist hand-eye routine | Under 2 mm at the prize plane |
+| Extrinsics | Overhead-to-wrist hand-eye routine | Under 0.08 in at the prize plane |
 | Chute sensor | 50 manual drops, 50 manual misses | 100% agreement |
 | Burn-in | 200 consecutive cycles | No fault, no missed label |
 
@@ -201,8 +205,11 @@ quarantines the episode instead of training on it.
 
 ## 10. Restock and prize operations
 
-At 3,600 plays a month and a 9% win rate, 324 prizes leave the cabinet a month.
-A 200-unit load lasts about 18.5 days, so restock is twice a month.
+Two fills use the same cabinet. Do not mix their economics.
+
+**House fill.** Paid from the $2.00 play, at a $2.40 average prize cost. At
+3,600 plays a month and a 9% win rate, 324 prizes leave the cabinet a month. A
+200-unit load lasts about 18.5 days, so restock is twice a month.
 
 - **Prize mix.** Four mass bands, $1.20 to $4.60 landed cost, weighted to $2.40
   average. The mix is the curriculum: heavier and off-center objects create the
@@ -210,10 +217,30 @@ A 200-unit load lasts about 18.5 days, so restock is twice a month.
 - **Serialized collectables.** Capsules carry a serial and a rarity class. The
   class sets mass and surface, so a grail is physically harder to hold. The
   serial record is written at load time and matched to the dispensed prize.
+  This is the collectables room demo; it is not the landing-page fill.
 - **Spoilage and shipping.** 2% damage allowance, shipping in the prize cost,
   fulfillment within two business days of a win.
 - **Restock discipline.** A new batch is a new distribution. The batch id is on
   every episode so a buyer can stratify or exclude it.
+
+**Sponsor-funded valuable drop.** A separate pool: a phone, a tablet, a camera,
+a drone, a watch, a handheld, earbuds and a one-ounce gold bar, with US retail
+from $249 to $4,200. At $2.00 a play the cabinet takes $7,200 a month, which
+does not cover that pool. A sponsor pays for the prizes, and the cabinet prints
+the odds for that drop.
+
+- **Not in the unit model.** `MODEL.md` prices the house fill only. The 9% win
+  rate and the $2.40 prize cost do not apply to a valuable drop.
+- **Budget sets the odds.** Each drop has its own win rate, derived from the
+  sponsor's prize budget and the retail value of the pool. The printed odds are
+  the contract; the venue share, if any, is fixed before install.
+- **Shape and surface.** Every pool prize is one of the cataloged shapes in
+  `assets/claw.js`, so the jaw has a width, a mass and a contact patch to run
+  on. A prize that is not in that list needs a new entry before it goes on the
+  bed, not a guess at the grip.
+- **Proof of value.** Retail values are catalog figures, not a quote and not
+  a stock position. A drop goes live only when the sponsor's prizes are on hand
+  and their serials are recorded.
 
 ## 11. Acceptance tests
 
@@ -257,7 +284,7 @@ Revenue lives in `MODEL.md`; this is the cost side, one rig at 3,600 plays.
 | Connectivity, 5G 100 GB | $70 | Assumption |
 | Maintenance reserve | $220 | 1% of capex |
 | Payment fees | $230 | 3.2% of $7,200 |
-| Prize cost | $778 | 324 wins × $2.40 |
+| Prize cost | $778 | 324 wins × $2.40 (house fill) |
 | Ops per play | $432 | $0.12 × 3,600 |
 | Venue share | $1,440 | 25% of $5,760 net coin-op |
 | Electricity | $7 | 60 W at $0.14/kWh |
@@ -299,15 +326,15 @@ quote.
 - Retention: raw frames 24 months, derived episodes indefinite, no resale of
   identifiable play footage.
 - Age gating where required; no player camera, audio or biometrics.
-- Accessibility: reachable controls, 900 mm clear approach, no reliance on audio.
+- Accessibility: reachable controls, 36 in clear approach, no reliance on audio.
 
 ## 16. Open items before cutting metal
 
-1. **Plush slip signal.** Jaw width may not separate slip on deformable objects.
-   Test 50 pulls across three mass bands. If it fails, add a wrist force/torque
-   sensor and re-cost the BOM.
-2. **Cable sway at the bottom of travel.** High-speed video at 200 mm/s with a
-   300 g prize. Damp mechanically first.
+1. **Soft-goods slip signal.** Jaw width may not separate slip on deformable
+   house-fill objects. Test 50 pulls across three mass bands. If it fails, add a
+   wrist force/torque sensor and re-cost the BOM.
+2. **Cable sway at the bottom of travel.** High-speed video at 8 in/s with a
+   0.66 lb prize. Damp mechanically first.
 3. **Post-jam recalibration.** Time a non-engineer on a printed two-target
    routine. Over five minutes means the fixture is wrong.
 4. **Latency on 5G.** One week of packet captures at the venue. Over 80 ms p95 on

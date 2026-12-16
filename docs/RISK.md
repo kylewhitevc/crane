@@ -12,7 +12,9 @@ choices that push toward skill-weighted amusement:
 - Grip strength is constant across plays and disclosed as such.
 - The prize mix and the payout table are fixed per restock batch.
 - Assist suggests a target; it does not execute the drop or change grip force.
-- No cash payout, no odds display, no progressive jackpot, no "near miss" reel.
+- No cash payout, no progressive jackpot, and no "near miss" reel. The house
+  fill does not display odds. A sponsor-funded valuable drop prints its prize
+  schedule and odds before play, subject to counsel's review.
 
 Open questions for Ohio counsel:
 

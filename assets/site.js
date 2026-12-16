@@ -63,6 +63,48 @@
     return id;
   }
 
+  /* The drop-fill table is written from the model, so a retail value or a
+     dimension in the copy cannot drift from what the grip model runs on. */
+  function renderFill() {
+    var body = document.getElementById('fill-body');
+    if (!body || !sim.classes) return;
+    body.innerHTML = '';
+    sim.classes.forEach(function (c) {
+      var tr = document.createElement('tr');
+      var cells = [
+        c.label,
+        '$' + c.value.toLocaleString('en-US'),
+        c.material,
+        c.width.toFixed(2),
+        c.mass.toFixed(2),
+        c.brand
+      ];
+      cells.forEach(function (text, i) {
+        var td = document.createElement('td');
+        td.textContent = text;
+        if (i === 1 || i === 3 || i === 4) td.className = 'num';
+        tr.appendChild(td);
+      });
+      body.appendChild(tr);
+    });
+  }
+
+  /* The mock gallery draws the same painter the cabinet uses, so a mock is the
+     object the model grips, not a different illustration of it. */
+  function renderMocks() {
+    if (!sim || !window.CraneSim.drawMock) return;
+    var nodes = document.querySelectorAll('canvas.mock-canvas');
+    Array.prototype.forEach.call(nodes, function (cv) {
+      var size = Math.round(cv.getBoundingClientRect().width) || 150;
+      var ratio = Math.min(2, window.devicePixelRatio || 1);
+      cv.width = Math.round(size * ratio);
+      cv.height = Math.round(size * ratio);
+      var c2 = cv.getContext('2d');
+      c2.setTransform(ratio, 0, 0, ratio, 0, 0);
+      window.CraneSim.drawMock(c2, cv.getAttribute('data-item'), size);
+    });
+  }
+
   function boot() {
     fitCanvas();
     sim = window.CraneSim.create(canvas, {
@@ -71,25 +113,40 @@
         if (e.type === 'credits') { renderStats(); }
         if (e.type === 'ready') { renderStats(); }
         if (e.type === 'play') {
-          log('<span class="tag">' + stamp() + '</span> play #' + e.plays + ' · target ' + classLabel(e.cls) + ' · 3 episodes');
+          log('<span class="tag">' + stamp() + '</span> play #' + e.plays + ' · drop x=' + e.drop_x_in + ' in · ' + classLabel(e.cls));
           renderStats();
         }
         if (e.type === 'grip') {
-          log('<span class="tag">grip</span> force ' + e.force + '%' + (e.cls ? ' · ' + classLabel(e.cls) : ' · no contact'));
+          log('<span class="tag">grip</span> ' + e.force + ' lbf · ' + (e.cls
+            ? classLabel(e.cls) + ' · span ' + e.span_in + ' in · hold ' + e.margin + 'x'
+            : 'no contact'));
         }
         if (e.type === 'lift') {
-          log('<span class="tag">lift</span> ' + classLabel(e.cls) + (e.slip ? ' · slip predicted' : ' · holding'));
+          log('<span class="tag">lift</span> ' + classLabel(e.cls) + ' · holding at ' + e.margin + 'x');
         }
         if (e.type === 'slip') {
           log('<span class="bad">slip</span> episode labeled: failure');
         }
+        if (e.type === 'creep') {
+          log('<span class="tag">re-seat</span> ' + classLabel(e.cls) + ' slid in the jaws · ' + e.margin + 'x');
+        }
         if (e.type === 'outcome') {
           history.unshift(!!e.win);
           history = history.slice(0, 12);
-          log(e.win
-            ? '<span class="ok">delivered</span> ' + classLabel(e.cls) + ' · success label · streak ' + e.streak
-            : '<span class="bad">miss</span> ' + classLabel(e.cls) + ' · failure label');
+          log((e.win ? '<span class="ok">' : '<span class="bad">') + e.outcome + '</span> ' +
+            classLabel(e.cls) + ' · ' + (e.detail || '') + ' · streak ' + e.streak);
           renderStats();
+        }
+        if (e.type === 'episode') {
+          var rec = e.record;
+          log('<span class="tag">rec</span> ' + rec.episode_id + ' · ' + rec.state.length + ' samples · ' + rec.outcome);
+          var xb = $('btn-export');
+          if (xb) xb.disabled = false;
+        }
+        if (e.type === 'estop') {
+          log(e.latched
+            ? '<span class="bad">e-stop</span> drives disabled · play aborted and excluded'
+            : '<span class="tag">e-stop</span> cleared · drives enabled');
         }
         if (e.type === 'reset') {
           history = [];
@@ -134,7 +191,30 @@
     $('btn-drop').addEventListener('click', function () { sim.drop(); });
     $('add-credits').addEventListener('click', function () { sim.addCredits(10); });
     $('btn-reset').addEventListener('click', function () {
-      if (window.confirm('Reset the demo policy and local stats?')) sim.reset();
+      if (window.confirm('Reset the demo policy and local stats?')) {
+        sim.reset();
+        var xb = $('btn-export');
+        if (xb) xb.disabled = true;
+      }
+    });
+
+    var stopBtn = $('btn-estop');
+    if (stopBtn) stopBtn.addEventListener('click', function () {
+      stopBtn.textContent = sim.estop() ? 'Clear E-stop' : 'E-stop';
+    });
+
+    var exportBtn = $('btn-export');
+    if (exportBtn) exportBtn.addEventListener('click', function () {
+      var blob = new Blob([sim.exportEpisodes()], { type: 'application/json' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'crane-sim-episodes.json';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+      log('<span class="tag">export</span> ' + sim.stats().episodes + ' episodes · crane.episode/0.1');
     });
 
     var ai = $('ai-toggle');
@@ -142,7 +222,9 @@
     var assist = $('assist-toggle');
     if (assist) assist.addEventListener('change', function () { sim.setAssist(assist.checked); });
 
-    window.addEventListener('resize', fitCanvas);
+    window.addEventListener('resize', function () { fitCanvas(); renderMocks(); });
+    renderFill();
+    renderMocks();
     renderStats();
   }
 

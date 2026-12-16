@@ -86,7 +86,7 @@ midpoint share is $1,440 a month to the venue and $4,320 to CRANE.
 
 ### What the venue provides
 
-- 1.2 × 0.9 m of floor with 60 cm of service clearance at the back.
+- 48 × 36 in of floor with 24 in of service clearance at the back.
 - One standard outlet on its own circuit, and a network drop or stable Wi-Fi.
 - Lighting that does not blow out the cabinet cameras.
 - A named contact for restock and first-line jams.

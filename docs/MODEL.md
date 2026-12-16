@@ -18,7 +18,7 @@ has to stand on its own; the data line is the upside.
 | --- | ---: | ---: | --- |
 | Price per play | $2.00 | $1–5 | Assumption, anchored on arcade pricing |
 | Win rate | 9.0% | 2–30% | Assumption; must be measured on rig 0 |
-| Average prize cost | $2.40 | $0.50–6 | Assumption from a mixed plush/novelty bin |
+| Average prize cost | $2.40 | $0.50–6 | Assumption from the house fill: a mixed novelty bin |
 | Plays per rig day | 120 | 20–300 | Assumption; 5 plays/hour over 24h at low utilization |
 | Rig build cost | $22,000 | $8k–40k | Costed BOM, `PILOT.md` |
 | Ops per play | $0.12 | $0–1 | Restock, cleaning, support, payment disputes |
@@ -43,6 +43,24 @@ episodes_yr  = plays_per_day × 365 × episodes
 
 No rent, freight, labor, spoilage, chargebacks, fixed card fees, refunds,
 taxes or financing costs. Those belong in a P&L, not a per-play model.
+
+## Two fills, one model
+
+This model prices the **house fill**: a mixed novelty bin at a $2.40 average,
+paid from the play price. Every table below uses that line.
+
+The **valuable drop** is a separate, sponsor-funded pool: a phone, a tablet, a
+camera, a drone, a watch, a handheld, earbuds and a one-ounce gold bar, as
+listed in `assets/claw.js` and on the landing page. At $2.00 a play the cabinet
+takes $7,200 a month. That cannot fund a pool whose prizes cost $249 to $4,200,
+so a sponsor pays for the prizes and the cabinet prints the odds for that drop.
+The drop is not in this model, because no sponsor has committed and no odds are
+set. Do not read the 80% margin below as a margin on a valuable drop.
+
+The win rate of 9.0% is a payout setting on the house fill. A valuable drop
+needs its own win rate, its own prize budget and its own printed odds, and each
+sponsor drop is priced on its own. The grip model runs on both fills, because
+every cataloged prize carries a width, a mass and a contact patch.
 
 ## Baseline, coin-op only
 
@@ -97,7 +115,9 @@ Coin-op inputs held at baseline.
   ~67%. Win rate is a payout decision, not a marketing number.
 - **Plays per day.** At 30 plays/day, payback is 458 days. Utilization, not
   margin, is the risk in a route business.
-- **Prize cost.** A $4.00 average at a 12% win rate costs $0.48/play.
+- **Prize cost.** A $4.00 average at a 12% win rate costs $0.48/play on the
+  house fill. A valuable drop that is not sponsor-funded breaks this model at
+  the first win.
 - **Data price.** At zero the company is a coin-op operator. That is still a
   business; it is not the business being raised for.
 

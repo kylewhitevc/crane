@@ -26,7 +26,7 @@ This is a specification, not a description of a dataset that exists.
   "captured_at": "2027-01-14T21:12:07.412Z",
   "batch": "restock-2027-01-14-a",
   "assist": { "tier": "suggest", "policy": "v0.3.2" },
-  "object": { "class": "plush_bear", "mass_band": "0.6-0.8kg", "pose_estimate": "upright" },
+  "object": { "class": "plush_bear", "mass_band": "2.0-2.5lb", "pose_estimate": "upright" },
   "frames": {
     "overhead": "s3://.../rig01/000842/overhead.mp4",
     "wrist":    "s3://.../rig01/000842/wrist.mp4",
@@ -34,16 +34,33 @@ This is a specification, not a description of a dataset that exists.
     "dropped_frames": 0
   },
   "state": [
-    { "t_ms": 0,   "x_mm": 118, "y_mm": 40, "z_mm": 512, "jaw_mm": 84, "tension_n": 0.4 }
+    { "t_ms": 0,   "x_in": 4.6, "y_in": 1.6, "z_in": 20.2, "jaw_in": 3.3, "tension_lbf": 0.1 }
   ],
-  "action": { "source": "human_remote", "drop_x_mm": 431, "latency_ms": 118 },
-  "force": { "unit": "N", "trace_hz": 60, "peak": 7.2, "samples_ref": "s3://.../force.npy" },
+  "action": { "source": "human_remote", "drop_x_in": 17.0, "latency_ms": 118 },
+  "force": { "unit": "lbf", "trace_hz": 60, "peak": 1.6, "samples_ref": "s3://.../force.npy" },
   "outcome": "delivered",
   "outcome_detail": null,
   "segments": ["approach", "grasp", "lift"],
   "consent": { "notice_version": "2027-01-01", "telemetry": true }
 }
 ```
+
+## Simulated episodes
+
+`assets/claw.js` writes records in this schema with `rig.id = "sim01"`, so the
+episode writer and the validator can be exercised before a cabinet exists.
+
+- `frames` is `null`, `frames_reason` says why, and `quality.frames` is `absent`:
+  the model has no overhead or wrist camera.
+- `force.peak` is the commanded clamp force and `force.samples_ref` is `null`
+  with a reason: the model has no load cell.
+- `rig.calibrated_at` is `null`, `consent.telemetry` is `false` and
+  `quality.licensable` is `false`. A simulated episode is never sold.
+- `state_hz` is 30, sampled from the 100 Hz loop, and `y_in` is 0 because the
+  model has one horizontal axis; `quality.axes` says `x,z`.
+
+Schema compatibility is not provenance. A `sim01` record is a test fixture and
+must never enter a delivery, a datasheet or a training set.
 
 ## Outcomes
 
@@ -54,6 +71,11 @@ This is a specification, not a description of a dataset that exists.
 | `missed` | Jaws closed on nothing or lost the object at close | Negative approach / pose case |
 | `no_contact` | No object inside the jaw envelope | Negative target-selection case |
 | `aborted` | E-stop, jam, network loss | Excluded from training; kept for uptime |
+
+The browser model produces all five labels: a released prize is `delivered`, a
+friction margin under 1 during lift or travel is `slipped`, a prize outside the
+jaw envelope or too wide is `missed`, an empty jaw envelope is `no_contact`, and
+the e-stop or the 25 s play timeout is `aborted`.
 
 ## Quality gates before an episode is licensable
 

@@ -25,17 +25,17 @@ fleet. Not a venue. One machine that produces a datasheet.
 
 | Item | Spec | Cost |
 | --- | --- | ---: |
-| Frame and panels | 4040 extrusion, 1.2 × 0.9 × 2.0 m, acrylic | 2,600 |
+| Frame and panels | 1.5 in extrusion, 48 × 36 × 78 in, acrylic | 2,600 |
 | 3-axis gantry | NEMA23 steppers, belts, linear rail, drivers | 3,400 |
-| Gripper | Two-finger parallel, servo, 80 mm opening | 1,450 |
-| Force sensing | Jaw load cell + amplifier, 0–50 N | 380 |
+| Gripper | Two-finger parallel, servo, 3.25 in opening | 1,450 |
+| Force sensing | Jaw load cell + amplifier, 0–11 lbf | 380 |
 | Overhead camera | 1080p60, USB3, global shutter preferred | 420 |
 | Wrist camera | Compact global-shutter module | 310 |
 | Lighting | Two LED panels, diffusers, no flicker at 60 fps | 260 |
 | Controller | Mini PC or Jetson Orin Nano class | 900 |
 | Power and safety | PSU, wiring, e-stop, interlock, surge | 780 |
 | Cabinet | Glass, chute, locks, card/coin reader | 2,300 |
-| Prize inventory | 200 mixed plush/novelty units + rack | 1,800 |
+| Prize inventory | 200 mixed novelty units + rack (house fill) | 1,800 |
 | Network | 5G router with failover, UPS | 650 |
 | Assembly | 80 hours at $45/hour | 3,600 |
 | Software and calibration | Bring-up, calibration rig, spares | 1,150 |
@@ -44,6 +44,14 @@ fleet. Not a venue. One machine that produces a datasheet.
 
 The $22,000 is the model's capex input. A batch of ten should land nearer
 $16,000–$18,000 per unit; that is a target, not a quote.
+
+The inventory line buys the **house fill**: novelty units at a $2.40 average,
+paid from the $2.00 play. A **valuable drop** (a phone, a tablet, a camera, a
+drone, a watch, a handheld, earbuds, a one-ounce gold bar) is not in this BOM.
+A sponsor funds those prizes, and the cabinet prints the odds for that drop.
+The cabinet takes $7,200 a month at $2.00 a play, which does not cover a pool
+of that value. Rig 0 therefore ships with the house fill only; the first
+valuable drop waits for a signed sponsor.
 
 ## Schedule
 
@@ -75,8 +83,11 @@ $16,000–$18,000 per unit; that is a target, not a quote.
 
 ## Open engineering questions
 
-- Plush deformation makes jaw width a poor proxy for grip. Does the load cell
-  alone give a usable slip signal?
+- Soft-goods deformation on the house fill makes jaw width a poor proxy for
+  grip. Does the load cell alone give a usable slip signal?
+- A valuable drop is hard-shell goods. Does the jaw hold a phone or a gold bar
+  at its cataloged clamp without marking the surface, and is that clamp
+  repeatable enough to print odds?
 - Cable sway at the bottom of travel: damp it mechanically or model it?
 - Overhead and wrist frames drift after a jam. What is the cheapest automatic
   recalibration that a non-engineer can run?

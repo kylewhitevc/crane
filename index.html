@@ -24,8 +24,8 @@
     <nav class="nav-links" aria-label="Primary">
       <a href="#how">The rig</a>
       <a href="#data">The data</a>
-      <a href="#economics">Economics</a>
       <a href="#room">The room</a>
+      <a href="play/">First rig</a>
       <a href="collect/">Collect demo</a>
       <a href="partners/">Partners</a>
       <a href="investor/">Investor room</a>
@@ -45,6 +45,7 @@
       <p class="lede">Players pay to move objects. Every pull returns a labeled contact-rich grasp — what the gripper saw, what it did, and whether the prize came up. The game funds the dataset.</p>
       <div class="hero-actions">
         <a class="btn" href="#play">Play the simulated rig</a>
+        <a class="btn ghost" href="play/#list">Join the first-rig list</a>
         <a class="btn ghost" href="investor/">Investor room →</a>
       </div>
       <div class="hero-note">
@@ -60,7 +61,7 @@
         <span class="live"><i></i> <span id="rig-mode">MANUAL</span></span>
       </div>
       <div class="canvas-wrap">
-        <canvas id="rig" width="900" height="620" aria-label="A 2D claw machine. Move the claw with the arrow buttons and drop it to try a grip."></canvas>
+        <canvas id="rig" width="900" height="620" aria-label="A three-dimensional claw machine you can orbit. Drag to look around, scroll to zoom, and use the arrow buttons to move the claw before dropping it."></canvas>
         <div class="canvas-note">Simulation, not a live rig</div>
       </div>
       <div class="rig-controls">
@@ -72,13 +73,20 @@
       <div class="rig-stats">
         <div><b id="st-plays">0</b><span>plays</span></div>
         <div><b id="st-wins">0</b><span>prizes</span></div>
-        <div><b id="st-rate">0%</b><span>grip rate</span></div>
+        <div><b id="st-rate">0%</b><span>modeled grip rate</span></div>
         <div><b id="st-credits">12</b><span>credits</span></div>
+      </div>
+      <div class="mono muted" style="padding:6px 12px 0;font-size:9px;letter-spacing:0.05em;line-height:1.5">
+        grip rate is this jaw on this prize mix. The model's 9% is the paid-game setting, not this number.
       </div>
       <div class="switches">
         <label class="switch"><input type="checkbox" id="ai-toggle"> AI autopilot</label>
         <label class="switch"><input type="checkbox" id="assist-toggle" checked> Assist</label>
-        <button class="linkbtn" id="btn-reset" type="button">Reset policy</button>
+        <span class="switch-acts">
+          <button class="linkbtn" id="btn-estop" type="button">E-stop</button>
+          <button class="linkbtn" id="btn-export" type="button" disabled>Download episodes</button>
+          <button class="linkbtn" id="btn-reset" type="button">Reset policy</button>
+        </span>
       </div>
       <div class="policy">
         <span class="mono muted">policy <b id="policy-version">v0.1.0</b></span>
@@ -86,7 +94,7 @@
         <span class="mono muted">last 12 pulls</span>
       </div>
       <div class="rig-log" id="rig-log" aria-live="polite">
-        <span class="tag">boot</span> policy v0.1.0 · no episodes captured<br>
+        <span class="tag">boot</span> 16 in/s gantry · 7 lbf jaws · 118 ms link · 0 episodes<br>
         <span class="tag">hint</span> ← → move · space drops · 12 demo credits<br>
         <span class="tag">note</span> the sim learns locally; nothing is uploaded
       </div>
@@ -155,7 +163,7 @@
     <div class="fig-pair fig-wide">
       <figure class="figure">
         <img src="assets/img/rig.jpg" alt="Concept render of the rig-0 cabinet: glass front, three-axis gantry, overhead camera and a pile of prizes." width="1184" height="880" loading="lazy">
-        <figcaption><span>Rig 0 · 1.2 × 0.9 m · three-axis gantry</span><b>Concept render · 0 built</b></figcaption>
+        <figcaption><span>Rig 0 · 48 × 36 in · three-axis gantry</span><b>Concept render · 0 built</b></figcaption>
       </figure>
       <figure class="figure">
         <img src="assets/img/gripper.jpg" alt="Concept render of the two-finger parallel gripper with its jaw load cell." width="1104" height="736" loading="lazy">
@@ -166,7 +174,7 @@
     <table class="spec" style="margin-top:48px">
       <tr><th>Rig 0 specification</th><th>Value</th><th>Status</th></tr>
       <tr><td>Build cost, one unit</td><td class="num">$22,000</td><td>BOM estimate</td></tr>
-      <tr><td>Footprint</td><td class="num">1.2 × 0.9 m</td><td>Designed</td></tr>
+      <tr><td>Footprint</td><td class="num">48 × 36 in</td><td>Designed</td></tr>
       <tr><td>Axes</td><td class="num">X / Y / Z</td><td>Off-the-shelf</td></tr>
       <tr><td>Sensing</td><td class="num">RGB + load cell</td><td>Selected</td></tr>
       <tr><td>Latency target</td><td class="num">&lt; 150 ms</td><td>To be measured</td></tr>
@@ -244,7 +252,7 @@
       <div class="sec-num mono">05 / The room</div>
       <div>
         <h2>The machine is the cheap part. The room is the business.</h2>
-        <p>A rig in a garage collects nothing. The data needs a public, a queue and a place where a stranger pays $2.00 to try a machine they have never seen. The first room is a hosted venue: CRANE pays for the floor space, the venue keeps a share of the take.</p>
+        <p>A rig in a garage collects nothing. The data needs a public, a queue and a place where a stranger pays $2.00 to try a machine they have never seen. The first room is a hosted venue: CRANE carries the rig, prizes and maintenance, and the venue gets a share of net coin-op.</p>
       </div>
     </div>
 
@@ -259,10 +267,11 @@
           <tr><th>Room line, month</th><th class="num">Value</th></tr>
           <tr><td>Plays at 120 a day</td><td class="num">3,600</td></tr>
           <tr><td>Gross at $2.00</td><td class="num">$7,200</td></tr>
-          <tr><td>Venue share, 25% of net</td><td class="num">$1,440</td></tr>
           <tr><td>Prize cost, 324 wins</td><td class="num">$778</td></tr>
-          <tr><td>Ops, payment, power</td><td class="num">$709</td></tr>
-          <tr><td>Contribution</td><td class="num">$4,128</td></tr>
+          <tr><td>Ops and payment fees</td><td class="num">$662</td></tr>
+          <tr><td>Net coin-op</td><td class="num">$5,760</td></tr>
+          <tr><td>Venue share, 25% of net</td><td class="num">$1,440</td></tr>
+          <tr><td>Contribution to CRANE</td><td class="num">$4,320</td></tr>
           <tr><td>Restock interval, 200 units</td><td class="num">18.5 days</td></tr>
         </table>
       </div>
@@ -271,15 +280,42 @@
     <div class="room-split">
       <div>
         <h3>The prize mix is the curriculum.</h3>
-        <p>Restock is the only distribution lever CRANE needs. Heavier and off-center prizes, nested rings and denser piles create the failure modes a policy is missing. Every batch carries an id on the episode, so a buyer can stratify or exclude it.</p>
+        <p>Restock is the only distribution lever CRANE needs. Heavier and off-center prizes, dense bars and deeper piles create the failure modes a policy is missing. Every batch carries an id on the episode, so a buyer can stratify or exclude it.</p>
         <div class="hero-actions">
           <a class="btn ghost" href="docs/BUILD.md">Read the restock plan</a>
         </div>
       </div>
       <figure class="figure">
-        <img src="assets/img/shelf.jpg" alt="Concept render of a shelf of serialised capsules in four rarity classes under warm light." width="1184" height="880" loading="lazy">
-        <figcaption><span>Four classes · a serial on every capsule</span><b>Concept render</b></figcaption>
+        <img src="assets/img/shelf.jpg" alt="Concept render of a shelf of serialized capsules in four rarity classes under warm light." width="1184" height="880" loading="lazy">
+        <figcaption><span>A mock shelf · a serial on every prize</span><b>Concept render · no stock</b></figcaption>
       </figure>
+    </div>
+
+    <div class="fill-block">
+      <div class="fill-head">
+        <div>
+          <h3>The fill is worth walking over for.</h3>
+          <p>Eight prizes a sponsored drop can put on the bed &mdash; a phone, a tablet, a camera, a drone, a watch, a handheld, earbuds and a one-ounce bar. Each presents a jaw span, a mass and a contact patch the grip model runs on, and each carries a surface a sponsor can own. The mock beside each name is drawn by the same painter the cabinet uses, so this page cannot show an object the simulation is not gripping.</p>
+        </div>
+        <p class="fill-note mono">Mock renders, not photographs<br>Indicative US retail &middot; no stock on hand<br>Not a prize-pool quote</p>
+      </div>
+      <div class="mock-grid">
+        <figure class="mock"><canvas class="mock-canvas" data-item="phone" width="160" height="160" role="img" aria-label="Mock render of a flagship phone"></canvas><figcaption><b>Flagship phone</b><span>$1,199</span></figcaption></figure>
+        <figure class="mock"><canvas class="mock-canvas" data-item="tablet" width="160" height="160" role="img" aria-label="Mock render of an eleven inch tablet"></canvas><figcaption><b>11 in tablet</b><span>$999</span></figcaption></figure>
+        <figure class="mock"><canvas class="mock-canvas" data-item="camera" width="160" height="160" role="img" aria-label="Mock render of a compact camera"></canvas><figcaption><b>Compact camera</b><span>$1,499</span></figcaption></figure>
+        <figure class="mock"><canvas class="mock-canvas" data-item="drone" width="160" height="160" role="img" aria-label="Mock render of a folding drone"></canvas><figcaption><b>Folding drone</b><span>$1,099</span></figcaption></figure>
+        <figure class="mock"><canvas class="mock-canvas" data-item="watch" width="160" height="160" role="img" aria-label="Mock render of a smartwatch"></canvas><figcaption><b>Smartwatch</b><span>$799</span></figcaption></figure>
+        <figure class="mock"><canvas class="mock-canvas" data-item="console" width="160" height="160" role="img" aria-label="Mock render of a handheld console"></canvas><figcaption><b>Handheld console</b><span>$549</span></figcaption></figure>
+        <figure class="mock"><canvas class="mock-canvas" data-item="buds" width="160" height="160" role="img" aria-label="Mock render of a wireless earbuds case"></canvas><figcaption><b>Wireless earbuds</b><span>$249</span></figcaption></figure>
+        <figure class="mock"><canvas class="mock-canvas" data-item="bar" width="160" height="160" role="img" aria-label="Mock render of a one ounce gold bar"></canvas><figcaption><b>1 oz gold bar</b><span>$4,200</span></figcaption></figure>
+      </div>
+      <table class="spec fill-table">
+        <thead>
+          <tr><th>Item</th><th class="num">US retail</th><th>Material</th><th class="num">Grip width, in</th><th class="num">Mass, lb</th><th>Sponsor mark</th></tr>
+        </thead>
+        <tbody id="fill-body"></tbody>
+      </table>
+      <p class="mono muted" style="font-size:10px;letter-spacing:0.04em;margin-top:10px">A pool of these is a sponsor's budget, not the house's: at $2.00 a play a cabinet takes $7,200 a month, so valuable prizes are a funded drop with printed odds. The unit model on this page still runs the $2.40 novelty fill. Catalog figures are the dimensions and masses the simulation is fed; a restock weighs and measures the real batch.</p>
     </div>
   </div>
 </section>
@@ -303,6 +339,7 @@
           <li>A unit-economics model with editable assumptions</li>
           <li>Episode schema, consent and retention policy</li>
           <li>A partner program with provisional codes, no contracts</li>
+          <li>A <a href="play/#list">first-rig list</a> that opens an email request and takes no payment</li>
         </ul>
       </div>
       <div class="card">
@@ -332,6 +369,10 @@
         <details open>
           <summary>Is this gambling?</summary>
           <p>The design target is skill-weighted amusement, the same category as a claw machine. That classification varies by state, and it is the first legal question to settle before a paid play. The model budgets a written Ohio opinion, prize-value caps and a sweepstakes review. <a href="docs/RISK.md">Risk memo</a>.</p>
+        </details>
+        <details>
+          <summary>Can I pay to play now?</summary>
+          <p>No. The simulation and the collectables drop room are free, and this site takes no payment. Paid play starts only after rig 0 is built, passes its acceptance tests and Ohio counsel signs off. <a href="play/#list">Join the first-rig list</a> and we will email you when a play window opens. It is not a reservation.</p>
         </details>
         <details>
           <summary>Does every pull win?</summary>
@@ -366,6 +407,49 @@
   </div>
 </section>
 
+<!-- OFFER -->
+<section id="offer">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num mono">08 / The offer</div>
+      <div>
+        <h2>Free to try today. A real remote play when the rig is ready.</h2>
+        <p>No payment is taken on this site. The simulation and collectables demo are live. The first-rig list is how we will tell players when rig 0 opens a play window.</p>
+      </div>
+    </div>
+    <div class="offer-grid">
+      <a class="offer-card" href="play/#list">
+        <span class="mono">First rig · list</span>
+        <h3>Join the first-rig list</h3>
+        <p>Planned $2.00 remote plays on the first real cabinet. No deposit, no reservation. The list is a static email request.</p>
+        <span class="offer-go">Join →</span>
+      </a>
+      <a class="offer-card" href="#play">
+        <span class="mono">Simulation · free</span>
+        <h3>Play the simulated rig</h3>
+        <p>Drag to orbit, move the claw, drop. The sim runs a squeeze-and-slip grip model on the same prize classes and writes labeled episodes locally.</p>
+        <span class="offer-go">Play →</span>
+      </a>
+      <a class="offer-card" href="collect/">
+        <span class="mono">Collect demo · free</span>
+        <h3>Try the Series 1 drop room</h3>
+        <p>Serialized fictional capsules, guest pulls and a vault. A demo of the collectables layer; no payment, no shipping.</p>
+        <span class="offer-go">Open →</span>
+      </a>
+      <a class="offer-card" href="partners/">
+        <span class="mono">Venue · brand</span>
+        <h3>Host a rig or a drop</h3>
+        <p>Revenue share for a room, or a sponsor-funded valuable drop. Applications are for the first pilot queue; no install until rig 0 runs.</p>
+        <span class="offer-go">Apply →</span>
+      </a>
+    </div>
+    <div class="ticker" style="margin-top:40px">
+      <b>$2.00</b>
+      <span>planned price per play when rig 0 is live. Not charged today. The model input, not a measured price.</span>
+    </div>
+  </div>
+</section>
+
 <!-- PARTNERS -->
 <section id="partners">
   <div class="wrap">
@@ -393,7 +477,7 @@
         <p class="quote">The machine pays for its own training data. Then it gets better at the one thing robots are still bad at.</p>
         <div class="hero-actions" style="margin-top:28px">
           <a class="btn" href="investor/">Open the investor room</a>
-          <a class="btn ghost" href="partners/">Become a partner</a>
+          <a class="btn ghost" href="play/#list">Join the first-rig list</a>
           <a class="btn ghost" href="mailto:kpwhite330@gmail.com?subject=CRANE">Talk to Kyle</a>
         </div>
       </div>
@@ -410,6 +494,7 @@
       <p class="muted">Remote claw rigs for contact-rich manipulation data. Pre-seed, pre-revenue, pre-rig. Youngstown, Ohio.</p>
     </div>
     <div class="foot-links">
+      <a href="play/">First rig</a>
       <a href="#room">The room</a>
       <a href="partners/">Partners</a>
       <a href="model/">Business model</a>

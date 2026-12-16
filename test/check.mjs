@@ -21,12 +21,13 @@ console.log('\nCRANE check\n');
 // 1. Required files
 const required = [
   'index.html', 'investor/index.html', 'docs/index.html',
-  'collect/index.html', 'partners/index.html',
+  'collect/index.html', 'partners/index.html', 'play/index.html',
   'assets/site.css', 'assets/claw.js', 'assets/site.js', 'assets/investor.js',
   'assets/collect.js', 'assets/collect.css', 'assets/partners.js',
+  'assets/play.js', 'assets/play.css',
   'assets/img/rig.jpg', 'assets/img/gripper.jpg', 'assets/img/venue.jpg', 'assets/img/shelf.jpg',
   'docs/MODEL.md', 'docs/PILOT.md', 'docs/BUILD.md', 'docs/PLAN.md', 'docs/PARTNERS.md',
-  'docs/DATA.md', 'docs/RISK.md', 'docs/IP.md', 'docs/PRIOR.md',
+  'docs/DATA.md', 'docs/RISK.md', 'docs/IP.md', 'docs/PRIOR.md', 'docs/BD.md',
   'README.md', 'AGENTS.md', 'COLLABORATORS.md', 'LICENSE', 'package.json',
   'tools/serve.mjs', '.nojekyll'
 ];
@@ -35,7 +36,7 @@ if (missing.length) bad('missing files: ' + missing.join(', '));
 else ok(required.length + ' required files present');
 
 // 2. Internal links
-const pages = ['index.html', 'investor/index.html', 'docs/index.html', 'collect/index.html', 'partners/index.html'];
+const pages = ['index.html', 'investor/index.html', 'docs/index.html', 'collect/index.html', 'partners/index.html', 'play/index.html'];
 let linkCount = 0;
 for (const page of pages) {
   const dir = path.dirname(path.join(root, page));
@@ -57,7 +58,7 @@ for (const page of pages) {
 if (linkCount) ok(linkCount + ' internal links resolve');
 
 // 3. Browser script syntax
-for (const file of ['assets/claw.js', 'assets/site.js', 'assets/investor.js', 'assets/partners.js']) {
+for (const file of ['assets/claw.js', 'assets/site.js', 'assets/investor.js', 'assets/partners.js', 'assets/play.js']) {
   try {
     new vm.Script(read(file), { filename: file });
     ok(file + ' parses');
@@ -79,6 +80,20 @@ for (const file of ['assets/claw.js', 'assets/site.js', 'assets/investor.js', 'a
   const absent = [...refs].filter((id) => !ids.has(id) && !optional.has(id));
   if (absent.length) bad('site.js references missing ids: ' + absent.join(', '));
   else ok(refs.size + ' element ids used by site.js exist');
+}
+
+// 4a. Element ids used by the first-rig script exist
+{
+  const html = read('play/index.html');
+  const ids = new Set([...html.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]));
+  const script = read('assets/play.js');
+  const refs = new Set([
+    ...[...script.matchAll(/\$\('([^']+)'\)/g)].map((m) => m[1]),
+    ...[...script.matchAll(/getElementById\('([^']+)'\)/g)].map((m) => m[1])
+  ]);
+  const absent = [...refs].filter((id) => !ids.has(id));
+  if (absent.length) bad('play.js references missing ids: ' + absent.join(', '));
+  else ok(refs.size + ' element ids used by play.js exist');
 }
 
 // 4b. Duplicate ids: getElementById and label[for] resolve the first match,
@@ -149,7 +164,11 @@ const copyChecks = [
   [room.includes('keep the item'), 'investor room states personal pulls keep the item'],
   [model.includes('$1.600'), 'model doc states $1.600'],
   [model.includes('$829k'), 'model doc states $829k'],
-  [model.includes('115 days'), 'model doc states 115-day payback']
+  [model.includes('115 days'), 'model doc states 115-day payback'],
+  [read('docs/RISK.md').includes('prints its prize'), 'risk memo agrees on printed odds for a sponsor drop'],
+  [index.includes('$662'), 'index states the room ops and payment cost'],
+  [index.includes('$4,320'), 'index states the room contribution after the venue share'],
+  [read('play/index.html').includes('Join the first-rig list'), 'first-rig page offers the list']
 ];
 for (const [pass, label] of copyChecks) pass ? ok(label) : bad(label);
 
@@ -161,6 +180,28 @@ const honesty = [
   [read('docs/DATA.md').includes('not a description of a dataset that exists'), 'data doc labels itself a spec']
 ];
 for (const [pass, label] of honesty) pass ? ok(label) : bad(label);
+
+// 7a. Every measurement in shipped copy is US customary. A metric figure is a
+// copy error: the page, the build book and the model have to agree.
+{
+  const files = [
+    'index.html', 'investor/index.html', 'docs/index.html', 'collect/index.html',
+    'partners/index.html', 'play/index.html', 'assets/claw.js', 'assets/site.js',
+    'assets/collect.js', 'assets/partners.js', 'assets/investor.js', 'assets/play.js',
+    'README.md', 'AGENTS.md'
+  ].concat(fs.readdirSync(path.join(root, 'docs')).filter((f) => f.endsWith('.md')).map((f) => 'docs/' + f));
+  // A bare metre needs the space, so a money abbreviation like $1.6M is not a hit.
+  const metric = /\d+(?:\.\d+)?\s?(?:mm|cm|km|kg|kN|m\/s|m²|m2)\b|\d+(?:\.\d+)?\s+m\b/g;
+  const hits = [];
+  for (const f of files) {
+    read(f).split('\n').forEach((line, i) => {
+      const m = line.match(metric);
+      if (m) hits.push(`${f}:${i + 1} ${m[0]}`);
+    });
+  }
+  if (hits.length) bad('metric units in shipped copy: ' + hits.slice(0, 6).join(', '));
+  else ok('all measurements are US customary (in, lb, lbf)');
+}
 
 // 7b. Plan arithmetic: the three-year table is recomputed from its inputs.
 {
@@ -230,10 +271,10 @@ for (const [pass, label] of honesty) pass ? ok(label) : bad(label);
 {
   const docsIndex = read('docs/index.html');
   const investor = read('investor/index.html');
-  const linked = ['BUILD.md', 'PLAN.md', 'PARTNERS.md', 'IP.md'];
+  const linked = ['BUILD.md', 'PLAN.md', 'PARTNERS.md', 'IP.md', 'BD.md'];
   const missing = linked.filter((d) => !docsIndex.includes(d));
   if (missing.length) bad('data room index does not link: ' + missing.join(', '));
-  else ok('data room index links the four new documents');
+  else ok('data room index links the five documents');
   if (!investor.includes('docs/IP.md') && !investor.includes('../docs/IP.md')) bad('investor room does not link the IP posture');
   else ok('investor room links the IP posture');
 }
@@ -264,6 +305,53 @@ for (const [pass, label] of honesty) pass ? ok(label) : bad(label);
     [js.includes("localStorage"), 'partner script keeps a local draft'],
     [js.includes('provisional'), 'partner code is labeled provisional'],
     [partners.includes('docs/PARTNERS.md'), 'partner page links the terms']
+  ];
+  for (const [pass, label] of checks) pass ? ok(label) : bad(label);
+}
+
+// 7g. BD arithmetic: the Tier 1 numbers are outputs of the model, not new inputs.
+{
+  const bd = read('docs/BD.md');
+  const catalog = 1199 + 999 + 1499 + 1099 + 799 + 549 + 249 + 4200;
+  const perPlay = catalog / 3600;
+  const sponsorGpCeiling = 7200 - (0.12 * 3600) - (0.032 * 7200);
+  const sponsorGpAfter20 = sponsorGpCeiling - 0.20 * 7200;
+  const cranePerCreatorPlay = 1.60 * 0.85;
+  const playsPer100Fee = 100 / cranePerCreatorPlay;
+  const playsPer5000Fee = 5000 / cranePerCreatorPlay;
+  const checks = [
+    [close(catalog, 10593, 1), `catalog total $${catalog}`],
+    [close(perPlay, 2.94, 0.01), `full-drop cost per play $${perPlay.toFixed(2)}`],
+    [close(sponsorGpCeiling, 6537.6, 0.1), `sponsor-funded GP ceiling $${sponsorGpCeiling.toFixed(2)}`],
+    [close(sponsorGpAfter20, 5097.6, 0.1), `GP after 20% sponsor share $${sponsorGpAfter20.toFixed(2)}`],
+    [close(cranePerCreatorPlay, 1.36, 0.01), `CRANE GP after creator share $${cranePerCreatorPlay.toFixed(2)}`],
+    [close(playsPer100Fee, 73.5, 0.5), `attributed plays per $100 creator fee ${playsPer100Fee.toFixed(1)}`],
+    [close(playsPer5000Fee, 3676, 2), `attributed plays per $5,000 creator fee ${playsPer5000Fee.toFixed(0)}`],
+    [bd.includes('$10,593'), 'BD states the catalog total'],
+    [bd.includes('$2.94'), 'BD states the full-drop cost per play'],
+    [bd.includes('$6,538'), 'BD states the sponsor-funded GP ceiling'],
+    [bd.includes('$5,098'), 'BD states the GP after a 20% sponsor share'],
+    [bd.includes('$1.36'), 'BD states CRANE GP after the creator share'],
+    [bd.includes('735'), 'BD states the creator fee payback yardstick'],
+    [bd.includes('3,676'), 'BD states the $5,000 creator fee payback'],
+    [bd.includes('no contacts made, no deals signed'), 'BD discloses that no deal exists']
+  ];
+  for (const [pass, label] of checks) pass ? ok(label) : bad(label);
+}
+
+// 7h. The first-rig list is a static email request, not a payment or a booking.
+{
+  const play = read('play/index.html');
+  const js = read('assets/play.js');
+  const checks = [
+    [play.includes('id="pl-form"'), 'first-rig page has a form'],
+    [!play.includes('<form action='), 'first-rig form has no hidden POST endpoint'],
+    [js.includes('mailto:'), 'first-rig script builds a mailto'],
+    [js.includes('localStorage'), 'first-rig script keeps a local draft'],
+    [play.includes('not built'), 'first-rig page says the rig is not built'],
+    [play.includes('No payment is taken'), 'first-rig page says no payment is taken'],
+    [play.includes('not a reservation'), 'first-rig page says the list is not a reservation'],
+    [!play.includes('type="password"'), 'first-rig form asks for no password']
   ];
   for (const [pass, label] of checks) pass ? ok(label) : bad(label);
 }
